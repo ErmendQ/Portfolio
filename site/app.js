@@ -43,7 +43,8 @@ const ICONS = {
   right: '<path d="m9 5 7 7-7 7"/>',
   arrow: '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
   expand: '<path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/>',
-  close: '<path d="M6 6l12 12M18 6 6 18"/>'
+  close: '<path d="M6 6l12 12M18 6 6 18"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>'
 };
 /* Platform marks: filled logos, drawn here so they stay crisp and match the palette. */
 const PLATFORMS = {
@@ -69,7 +70,7 @@ const byId = (id) => cases.find((p) => p.id === id);
 
 const st = {
   lang: store('et-lang') === 'hu' ? 'hu' : 'en',
-  tab: null, id: null, mi: {}, th: null, invSeen: false, fromGrid: false,
+  tab: null, id: null, mi: {}, th: null, invSeen: false, fromGrid: false, skill: null,
   draft: { name: '', email: '', text: '' }, sent: null, hue: {}
 };
 const hu = () => st.lang === 'hu';
@@ -111,13 +112,48 @@ function vStatus() {
     '</div></div>';
 }
 
+/* Each skill is a button; clicking one shows its description in the panel under the
+   columns. Hovering a column brings up its background and an "Add skill" button, which
+   opens the hire-me window. On a touch screen Add skill is always there, and the
+   background follows the column of the picked skill. */
+const isSel = (bi, si) => !!st.skill && st.skill[0] === bi && st.skill[1] === si;
+function skillInfo() {
+  if (!st.skill) return '<div class="si"><p class="si-hint">' + tt('Select a skill to see description') + '</p></div>';
+  const b = S.skills[st.skill[0]], [name, desc] = b.items[st.skill[1]];
+  return '<div class="si"><div class="lbl">' + tt(b.title) + '</div><h3>' + tt(name) + '</h3><p class="si-desc">' + tt(desc) + '</p></div>';
+}
+const infoTint = () => (st.skill ? '--c:' + S.skills[st.skill[0]].rgb + '; --soft:' + S.skills[st.skill[0]].soft : '');
 function vSkills() {
-  return '<div class="v-skills">' + S.skills.map((b) =>
-    '<section class="branch" style="--c:' + b.rgb + '; --soft:' + b.soft + '">' +
+  return '<div class="v-skills"><div class="sk-cols">' + S.skills.map((b, bi) =>
+    '<section class="branch' + (st.skill && st.skill[0] === bi ? ' on' : '') + '" style="--c:' + b.rgb + '; --soft:' + b.soft + '">' +
+      '<div class="bg' + (b.bg ? ' img" style="background-image:url(' + esc(b.bg) + ')' : '') + '" aria-hidden="true"></div>' +
       '<div class="top"><h2 class="title">' + tt(b.title) + '</h2><div class="note">' + tt(b.note) + '</div></div>' +
       '<div class="stem"></div>' +
-      '<ul>' + b.items.map((s) => '<li><span>' + tt(s) + '</span></li>').join('') + '</ul>' +
-    '</section>').join('') + '</div>';
+      '<ul>' + b.items.map(([name], si) => '<li><button type="button" class="skill" data-act="skill" data-b="' + bi + '" data-s="' + si + '" aria-pressed="' + isSel(bi, si) + '">' + tt(name) + '</button></li>').join('') + '</ul>' +
+      '<div class="add"><button type="button" class="add-skill" data-act="hire">' + icon('plus') + '<span>' + tt('Add skill') + '</span></button></div>' +
+    '</section>').join('') + '</div>' +
+    '<div class="skill-info' + (st.skill ? ' set' : '') + '" style="' + infoTint() + '" aria-live="polite">' + skillInfo() + '</div>' +
+  '</div>';
+}
+function pickSkill(bi, si, btn) {
+  const was = !!st.skill;
+  st.skill = isSel(bi, si) ? null : [bi, si];          /* a second click puts it back */
+  const root = panels.skills; if (!root) return;
+  $$('.skill', root).forEach((el) => el.setAttribute('aria-pressed', String(isSel(+el.dataset.b, +el.dataset.s))));
+  $$('.branch', root).forEach((el, k) => el.classList.toggle('on', !!st.skill && st.skill[0] === k));
+  const info = $('.skill-info', root);
+  info.style.cssText = infoTint();
+  info.classList.toggle('set', !!st.skill);
+  info.innerHTML = skillInfo();
+  if (!st.skill || !mqPhone.matches) {
+    if (!still()) info.firstElementChild.animate([{ opacity: 0, transform: 'translateY(5px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: EASE });
+    return;
+  }
+  /* Phone: the panel has just pinned itself above the dock; slide it in, and keep the
+     skill that was tapped clear of it. */
+  if (!was && !still()) info.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: EASE });
+  const over = btn.getBoundingClientRect().bottom - info.getBoundingClientRect().top + 14;
+  if (over > 0) root.scrollBy({ top: over, behavior: still() ? 'auto' : 'smooth' });
 }
 
 function vInventory() {
@@ -421,9 +457,9 @@ page.addEventListener('close', () => {
   titleIO.disconnect();
   st.id = null; st.mi = {}; closing = false;
   /* Closed by the browser itself (Android's back button dismisses dialogs): the address still names it. */
-  if (parse().id && !backs) history.replaceState(null, '', '#inventory');
+  if (parse().id && !backs) history.replaceState({ i: hIdx() }, '', '#inventory');
 });
-page.addEventListener('cancel', (e) => { e.preventDefault(); leave(); });
+page.addEventListener('cancel', (e) => { e.preventDefault(); if (byEsc()) toStart(); else leave(); });
 
 /* The close button, the back pill, Esc and a click outside. The page leaves at once
    and the address catches up: stepping back through history takes a few hundred
@@ -433,7 +469,7 @@ page.addEventListener('cancel', (e) => { e.preventDefault(); leave(); });
 function leave() {
   if (!page.open || closing) return;
   closePage(true);
-  if (st.fromGrid) stepBack(); else history.replaceState(null, '', '#inventory');
+  if (st.fromGrid) stepBack(); else history.replaceState({ i: hIdx() }, '', '#inventory');
   document.title = baseTitle;
 }
 
@@ -444,7 +480,7 @@ function openOverlay(d) {
   $$('video', pgScroll).forEach((v) => { if (!v.paused) v.pause(); });
   if (p && st.hue[p.cover]) tint(d, st.hue[p.cover]);
   d.showModal();
-  history.pushState({ ov: 1 }, '');
+  history.pushState({ ov: 1, i: hIdx() + 1 }, '');
 }
 const closeOverlay = () => { const d = openOv(); if (d) d.close(); };
 $$('dialog.ov').forEach((d) => {
@@ -477,6 +513,32 @@ function openBlueprint(i) {
   $('#bp').appendChild(f);
   openOverlay($('#bp'));
 }
+
+/* ---------- "Add skill": a small hire-me window over a dimmed, softened page ---------- */
+const hire = $('#hire');
+function openHire() {
+  if (hire.open) return;
+  hire.classList.remove('closing');
+  hire.innerHTML =
+    '<button type="button" class="hire-x" data-act="hire-x" aria-label="' + tt('Close') + '">' + icon('close') + '</button>' +
+    '<p class="hire-msg" id="hireMsg">' + tt('Hire me to make me learn new skills 😉') + '</p>' +
+    '<button type="button" class="btn solid hire-copy" data-act="copy" autofocus>' + icon('mail') +
+      '<span class="swap"><span class="a">' + esc(S.email) + '</span><span class="b">' + tt('COPIED TO CLIPBOARD') + '</span></span></button>';
+  hire.showModal();
+}
+function closeHire() {
+  if (!hire.open || hire.classList.contains('closing')) return;
+  if (still()) { hire.close(); return; }
+  hire.classList.add('closing');                         /* plays the way out, then closes */
+  setTimeout(() => { hire.classList.remove('closing'); hire.close(); }, 150);
+}
+hire.addEventListener('cancel', (e) => { e.preventDefault(); if (byEsc()) toStart(); else closeHire(); });
+/* A click on the dimmed page around the window closes it. */
+hire.addEventListener('click', (e) => {
+  if (e.target !== hire) return;
+  const r = hire.getBoundingClientRect();
+  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeHire();
+});
 
 /* ---------- navigation ---------- */
 const navs = [$('#tabs'), $('#dock')];
@@ -572,7 +634,7 @@ const baseTitle = document.title;
 function route(first, instant) {
   const r = parse(), p = r.id ? byId(r.id) : null;
   /* A project that doesn't exist here (typo, or unlisted on this page): tidy the address. */
-  if (!p && location.hash.indexOf('/') > 0) history.replaceState(null, '', '#' + r.tab);
+  if (!p && location.hash.indexOf('/') > 0) history.replaceState({ i: hIdx() }, '', '#' + r.tab);
   const d = openOv();
   if (d && !(history.state && history.state.ov)) d.close();
   if (r.tab !== st.tab) {
@@ -584,6 +646,10 @@ function route(first, instant) {
   else if (!p && page.open) closePage(!instant);
   document.title = p ? p.name + ' — Erik Thomas' : baseTitle;
 }
+
+/* Every entry this page adds records its position (state.i); Back never steps
+   past the first one, so it cannot leave the site. */
+const hIdx = () => (history.state && history.state.i) || 0;
 
 /* Our own history.back() calls that have not landed yet. A tap that arrives in the
    meantime waits for them, so the address and the screen cannot get out of step. */
@@ -599,7 +665,9 @@ function flush() { if (!backs && queued) { const q = queued; queued = null; go(q
 function go(hash, replace) {
   if (backs) { queued = [hash, replace]; return; }
   const a = parse(), b = parse(hash);
-  if (a.tab !== b.tab || a.id !== b.id) history[replace ? 'replaceState' : 'pushState'](null, '', hash);
+  if (a.tab !== b.tab || a.id !== b.id) {
+    if (replace) history.replaceState({ i: hIdx() }, '', hash); else history.pushState({ i: hIdx() + 1 }, '', hash);
+  }
   route();
 }
 
@@ -728,6 +796,10 @@ document.addEventListener('click', (e) => {
     case 'theater': openTheater(i); break;
     case 'bp': openBlueprint(i); break;
     case 'close': closeOverlay(); break;
+    case 'skill': pickSkill(+el.dataset.b, +el.dataset.s, el); break;
+    case 'hire': openHire(); break;
+    case 'hire-x': closeHire(); break;
+    case 'copy': copyEmail(el); break;
     case 'mail':
       copyEmail(el);
       if (!matchMedia('(pointer: coarse)').matches) e.preventDefault();
@@ -749,7 +821,7 @@ document.addEventListener('click', (e) => {
   if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   e.preventDefault();
   /* Tapping the tab you are on takes it back to the top. */
-  if (a.dataset.tab === st.tab && !page.open) panels[st.tab].scrollTo({ top: 0, behavior: still() ? 'auto' : 'smooth' });
+  if (a.dataset.tab === st.tab && !page.open) [panels[st.tab], $('.sk-cols', panels[st.tab])].forEach((el) => el && el.scrollTo({ top: 0, behavior: still() ? 'auto' : 'smooth' }));
   go(a.getAttribute('href'));
 });
 
@@ -785,11 +857,55 @@ addEventListener('keydown', (e) => {
   const tg = e.target;
   if (tg && (tg.isContentEditable || /^(input|textarea|select)$/i.test(tg.tagName))) return;
   if ($('#theater').open && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { showMedia(st.th, (st.mi[st.th] || 0) + (e.key === 'ArrowLeft' ? -1 : 1)); return; }
-  if (page.open || openOv()) return;
+  if (page.open || openOv() || hire.open) return;      /* those close on Esc through their own cancel event */
   const k = e.key && e.key.toLowerCase();
-  if (k !== 'e' && k !== 'q') return;
-  go('#' + TABS[(TABS.indexOf(st.tab) + (k === 'e' ? 1 : TABS.length - 1)) % TABS.length]);
+  if (k === 'escape') { toStart(); return; }
+  if (k !== 'e' && k !== 'q' && k !== 'f' && k !== 'l') return;
+  e.preventDefault();                                    /* F must not type an "f" into the field it focuses */
+  if (k === 'f') feedback();
+  else if (k === 'l') setLang(st.lang === 'hu' ? 'en' : 'hu');
+  else go('#' + TABS[(TABS.indexOf(st.tab) + (k === 'e' ? 1 : TABS.length - 1)) % TABS.length]);
 });
+
+/* ---------- keyboard and mouse shortcuts: E/Q tabs, F feedback, L language, Esc start, right click back ---------- */
+let escAt = -1e4;
+addEventListener('keydown', (e) => { if (e.key === 'Escape') escAt = performance.now(); }, true);
+/* A dialog's cancel event comes from Esc, or from a phone's back gesture: only Esc means "to start". */
+const byEsc = () => performance.now() - escAt < 300;
+
+/* Esc: back to the Status tab from the menu, the project page or the hire window. */
+function toStart() {
+  if (hire.open) closeHire();
+  if (page.open) leave();
+  if (st.tab === 'status' && !page.open) { panels.status.scrollTo({ top: 0, behavior: still() ? 'auto' : 'smooth' }); return; }
+  go('#status');
+}
+
+/* Right mouse button: one step back - the topmost window, then the project page,
+   then the previous tab. */
+function back() {
+  if (hire.open) closeHire();
+  else if (openOv()) closeOverlay();
+  else if (page.open) leave();
+  else if (hIdx() > 0 && !backs) stepBack();
+}
+document.addEventListener('contextmenu', (e) => {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches || e.shiftKey) return;   /* Shift: the browser's own menu */
+  const t = e.target, sel = getSelection();
+  /* Fields, links that leave the page and selected text keep the native menu (copy, open in new tab). */
+  if (t.closest && t.closest('input, textarea, select, [contenteditable], a[href]:not([href^="#"])')) return;
+  if (sel && !sel.isCollapsed && String(sel).trim()) return;
+  e.preventDefault();
+  back();
+});
+
+/* F: the feedback form, ready to type into. */
+function feedback() {
+  go('#contact');
+  const p = panel('contact'), ta = $('#fb textarea', p);
+  ta.focus({ preventScroll: true });
+  p.scrollBy({ top: ta.getBoundingClientRect().top - p.getBoundingClientRect().top - p.clientHeight / 3, behavior: still() ? 'auto' : 'smooth' });
+}
 
 /* ---------- rim light: the glass edge catches light near the cursor ---------- */
 if (matchMedia('(hover: hover) and (pointer: fine)').matches) {

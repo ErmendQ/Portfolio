@@ -23,16 +23,54 @@ window.SITE = {
     ['Prototyping', 'Fast, disposable builds that answer one design question before the real work starts.'],
     ['Collaboration', 'Comfortable owning a feature end to end with designers, artists and audio.']
   ],
-  /* rgb: branch colour; soft: its light text tint. */
+  /* rgb: branch colour; soft: its light text tint.
+     items: [skill, description]. The description shows in the panel under the
+     columns when the skill is clicked; replace each placeholder with your own text
+     (add its Hungarian beside the others in SITE.hu, or it shows in English).
+     bg: optional image shown behind the column on hover, e.g. bg: 'assets/skills-design.jpg';
+     without one a plain grid is drawn. */
   skills: [
     { title: 'Gameplay Systems', note: 'What I build', rgb: '178,86,79', soft: '234,176,168',
-      items: ['Combat systems', 'Inventory & crafting', 'Character controllers', 'AI behaviour trees', 'Progression & economy', 'Save systems', 'Physics interactions', 'Ability frameworks'] },
+      items: [
+        ['Combat systems', 'Designing and building how fighting works: attacks, hit detection, damage, health, enemy reactions and the timing that makes each hit feel good.'],
+        ['Inventory & crafting', 'Systems for picking up, storing, using and combining items: slot grids, item data, stacking, recipes and the UI that ties them together.'],
+        ['Character controllers', 'How the player moves and responds to input: walking, sprinting, jumping, crouching, camera handling and the feel of the controls.'],
+        ['AI behaviour trees', 'Making non-player characters decide what to do using behaviour trees or state trees: patrolling, chasing, reacting to the player and switching between tasks.'],
+        ['Progression & economy', 'How players grow and what they earn and spend over a game: unlocks, experience, currencies, rewards and keeping them balanced.'],
+        ['Save systems', 'Storing and restoring the game’s state, so progress, settings and world changes survive between sessions.'],
+        ['Physics interactions', 'Gameplay built on the physics engine: objects that can be grabbed, thrown, poured or knocked over, and how they react to the player.'],
+        ['Ability frameworks', 'Reusable structures for skills and powers: activation, cooldowns, costs and effects, so new abilities can be added without rewriting the system.']
+      ] },
     { title: 'Engines & Tools', note: 'Where I build it', rgb: '186,152,72', soft: '238,214,152',
-      items: ['Unreal Engine', 'Unity', 'GameMaker', 'Perforce', 'Git', 'YouTrack', 'Jira', 'Trello', 'Miro', 'Figma', 'Blender (basics)'] },
+      items: [
+        ['Unreal Engine', 'Epic Games’ engine for building games: levels, Blueprints, C++, materials, animation and packaging builds.'],
+        ['Unity', 'A cross-platform game engine scripted in C#, widely used for indie, mobile and VR projects.'],
+        ['GameMaker', 'A 2D-focused engine for fast prototyping and small games, scripted in its own GML language.'],
+        ['Perforce', 'Version control built for large game projects and binary assets, with file locking so two people don’t edit the same asset at once.'],
+        ['Git', 'Version control for tracking changes, branching and merging work, and collaborating on a shared codebase.'],
+        ['YouTrack', 'JetBrains’ issue tracker for planning tasks, logging bugs and following a team’s progress.'],
+        ['Jira', 'Atlassian’s project management tool for sprints, backlogs and bug tracking in agile teams.'],
+        ['Trello', 'A lightweight board of cards and columns for organising tasks and keeping a small team in sync.'],
+        ['Miro', 'An online whiteboard for brainstorming, mapping out systems and flows, and planning together.'],
+        ['Figma', 'A design tool for UI mock-ups and wireframes, used to plan menus and HUDs before building them in engine.'],
+        ['Blender (basics)', 'Free 3D software for modelling, used for simple props, blockout meshes and quick fixes to assets.']
+      ] },
     { title: 'Languages', note: 'How I build it', rgb: '110,168,130', soft: '196,234,208',
-      items: ['Blueprints', 'C#', 'C++', 'Python'] },
+      items: [
+        ['Blueprints', 'Unreal Engine’s visual scripting system: building gameplay logic by connecting nodes instead of writing code.'],
+        ['C#', 'A general-purpose programming language, and the scripting language of Unity.'],
+        ['C++', 'A high-performance programming language, used for Unreal Engine’s core systems and performance-critical gameplay code.'],
+        ['Python', 'A scripting language used for tools, automation and pipeline tasks, including scripting inside game editors.']
+      ] },
     { title: 'Design', note: 'The other half', rgb: '92,140,176', soft: '186,214,238',
-      items: ['Systems design', 'Level blockout', 'Rapid prototyping', 'Playtest facilitation', 'Design documentation', 'Balance & tuning'] }
+      items: [
+        ['Systems design', 'Designing the rules and mechanics of a game and how they interact, so the systems together create the intended experience.'],
+        ['Level blockout', 'Building a rough, playable version of a level from simple shapes to test layout, flow and pacing before any art is made.'],
+        ['Rapid prototyping', 'Quickly building rough playable versions of an idea to find out whether it’s fun before committing to it.'],
+        ['Playtest facilitation', 'Running playtests: preparing builds, watching players, gathering feedback and turning what was observed into changes.'],
+        ['Design documentation', 'Writing down how a game or feature should work, such as design documents, specs and flowcharts, so the whole team builds the same thing.'],
+        ['Balance & tuning', 'Adjusting numbers like damage, costs, timings and difficulty until a game feels fair and stays challenging.']
+      ] }
   ],
   links: [
     ['itch.io', 'itch.io/profile/ermendq', 'https://itch.io/profile/ermendq'],
@@ -553,6 +591,9 @@ window.SITE = {
     'Download for Windows': 'Letöltés Windowsra',
     'Download for Android': 'Letöltés Androidra',
     'Mobile UI/UX': 'Mobil UI/UX',
+    'Add skill': 'Képesség hozzáadása',
+    'Select a skill to see description': 'Válassz egy képességet a leírás megtekintéséhez',
+    'Hire me to make me learn new skills 😉': 'Vegyél fel, és megtanulok új képességeket 😉',
     'The game has been optimized for touchscreen controls: buttons and a virtual joystick were added to the player HUD, alongside haptic feedback that plays at key moments.\n\nThe main menu and the settings menu were also reworked with mobile UI/UX in mind, letting the player change the graphics, toggle vibration and more.': 'A játék irányítását érintőképernyőre optimalizáltam: a játékos HUD-ja gombokat és virtuális joysticket kapott, kulcspillanatokban pedig haptikus visszajelzés is érkezik.\n\nA főmenüt és a beállítások menüt szintén a mobilos UI/UX szem előtt tartásával dolgoztam át: itt állítható többek között a grafika, és ki-be kapcsolható a rezgés.',
     Mobile: 'Mobil',
     'A fan-made mobile rework of the original game, combining two school projects focused on AI and mobile development.': 'Az eredeti játék rajongói mobilos újragondolása, amely két iskolai projektet ötvöz: egy MI-re és egy mobilfejlesztésre fókuszálót.',

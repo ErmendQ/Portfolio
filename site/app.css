@@ -69,6 +69,9 @@ input, textarea { caret-color: var(--pine); accent-color: var(--pine); }
 @keyframes tabFlash { 0%, 100% { opacity: .1; } 50% { opacity: .5; } }
 @keyframes subFlash { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
 @keyframes ovIn { from { opacity: 0; } }
+@keyframes ovOut { to { opacity: 0; } }
+@keyframes hireIn { from { opacity: 0; transform: translateY(10px) scale(.96); } }
+@keyframes hireOut { to { opacity: 0; transform: scale(.97); } }
 
 /* ---------- wallpaper: its slight blur is baked into the files; nothing is filtered at runtime ---------- */
 .wall { position: fixed; z-index: 0; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; overflow: hidden; pointer-events: none; }
@@ -114,6 +117,7 @@ html:not(.js) .stage, html:not(.js) .dock { display: none; }
 /* An open project page sits on top; the menu steps back, then stops rendering. */
 .page-open .shell { transform: scale(.965); opacity: .3; }
 .page-settled .stage, .page-settled .dock { visibility: hidden; }
+
 
 .head { position: relative; z-index: 6; display: flex; align-items: stretch; gap: 24px; min-height: 78px; padding: 0 22px 0 26px; border-bottom: 1px solid var(--hair); background: linear-gradient(180deg, rgba(240, 250, 244, .065), rgba(240, 250, 244, .01)); box-shadow: 0 16px 30px -26px rgba(0, 0, 0, .8); }
 .brand { display: flex; flex-direction: column; justify-content: center; min-width: 0; border-radius: 10px; color: inherit; transition: opacity .2s ease; }
@@ -187,7 +191,17 @@ html:not(.js) .stage, html:not(.js) .dock { display: none; }
 .feat .open .i { width: 14px; height: 14px; transition: transform .22s var(--ease); }
 
 /* Skills */
-.v-skills { padding: 34px 40px 44px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: start; }
+/* The columns scroll in their own area and the description panel sits under it, so the
+   panel never covers a skill. The 12px of padding is room for the hover background. */
+.v-skills { box-sizing: border-box; height: 100%; display: flex; flex-direction: column; gap: 12px; padding: 18px 28px 26px; }
+.sk-cols { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: start; padding: 12px; }
+.branch { position: relative; isolation: isolate; }
+/* Behind the column while it is hovered: a plain grid, or the branch's own image (data.js `bg`). */
+.branch .bg { position: absolute; inset: -12px; z-index: -1; border-radius: 22px; pointer-events: none; opacity: 0; transition: opacity .15s ease;
+  border: 1px solid rgba(var(--c), .28);
+  background: linear-gradient(rgba(var(--c), .15) 1px, transparent 1px) 0 0 / 22px 22px, linear-gradient(90deg, rgba(var(--c), .15) 1px, transparent 1px) 0 0 / 22px 22px, rgba(var(--c), .07); }
+.branch .bg.img { background: center / cover no-repeat; }
+.branch .bg.img::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: rgba(6, 12, 9, .5); }
 .branch .top { border: 1px solid rgba(var(--c), .46); background: rgba(var(--c), .17); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 14px 26px -18px rgba(0, 0, 0, .8); border-radius: 16px; padding: 13px 14px 12px; }
 .branch .title { font: 700 12.5px var(--disp); letter-spacing: .13em; text-transform: uppercase; color: rgb(var(--soft)); text-wrap: pretty; }
 .branch .note { font: 11px var(--mono); letter-spacing: .12em; color: var(--ink-3); margin-top: 6px; text-transform: uppercase; }
@@ -197,7 +211,30 @@ html:not(.js) .stage, html:not(.js) .dock { display: none; }
 .branch li { position: relative; display: flex; }
 .branch li::before { content: ''; position: absolute; left: -22px; top: 50%; width: 15px; height: 1px; background: rgba(var(--c), .4); }
 .branch li::after { content: ''; position: absolute; left: -9px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 1px; transform: rotate(45deg); background: rgba(var(--c), .7); }
-.branch li span { flex: 1; font: 12.5px var(--mono); letter-spacing: .05em; padding: 12px 13px; border-radius: 11px; border: 1px solid var(--hair); background: rgba(var(--c), .09); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07); color: #d3e4d8; transition: border-color .2s ease, background-color .2s ease; }
+.branch li .skill { appearance: none; flex: 1; text-align: left; cursor: pointer; font: 12.5px var(--mono); letter-spacing: .05em; padding: 12px 13px; border-radius: 11px; border: 1px solid var(--hair); background: rgba(var(--c), .09); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07); color: #d3e4d8; transition: border-color .2s ease, background-color .2s ease, color .2s ease, transform .18s var(--ease); }
+.branch li .skill[aria-pressed="true"] { border-color: rgba(var(--c), .85); background-color: rgba(var(--c), .26); color: rgb(var(--soft)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16); }
+/* The last node of each column: an empty slot that is plainly a button (dashed, hollow node, plus sign). */
+.branch .add { position: relative; display: flex; margin-top: 7px; padding-left: 22px; opacity: 0; transform: translateY(-4px); pointer-events: none; transition: opacity .15s ease, transform .2s var(--ease); }
+.branch .add::before { content: ''; position: absolute; left: 0; top: 50%; width: 15px; border-top: 1px dashed rgba(var(--c), .6); }
+.branch .add::after { content: ''; position: absolute; left: 22px; top: -7px; height: calc(50% + 7px); border-left: 1px dashed rgba(var(--c), .6); }
+.add-skill { appearance: none; flex: 1; position: relative; display: flex; align-items: center; gap: 8px; text-align: left; cursor: pointer; font: 500 12.5px var(--mono); letter-spacing: .05em; padding: 12px 13px; border-radius: 11px; border: 1px dashed rgba(var(--c), .75); background: rgba(var(--c), .15); color: rgb(var(--soft)); transition: border-color .18s ease, background-color .18s ease, transform .18s var(--ease); }
+.add-skill::before { content: ''; position: absolute; left: -9px; top: 50%; width: 4px; height: 4px; margin-top: -2.5px; border: 1px solid rgba(var(--c), .9); border-radius: 1px; transform: rotate(45deg); }
+.add-skill .i { width: 14px; height: 14px; stroke-width: 2.2; }
+/* A column comes alive under the pointer, under keyboard focus, or (touch) when a skill in it is picked. */
+.branch:has(:focus-visible) .bg, .branch:has(:focus-visible) .add { opacity: 1; transform: none; pointer-events: auto; transition-duration: .25s; }
+@media (hover: hover) { .branch:hover .bg, .branch:hover .add { opacity: 1; transform: none; pointer-events: auto; transition-duration: .25s; } }
+@media (hover: none) {
+  .branch .add { opacity: 1; transform: none; pointer-events: auto; }
+  .branch.on .bg { opacity: 1; transition-duration: .25s; }
+}
+/* The picked skill's description, tinted with its column's colour. */
+.skill-info { --c: 190, 225, 203; --soft: 214, 236, 222; flex: none; margin: 0 12px; min-height: 96px; box-sizing: border-box; display: flex; align-items: center; padding: 16px 22px; border-radius: 18px; border: 1px solid rgba(var(--c), .22); background: linear-gradient(160deg, rgba(var(--c), .12), rgba(var(--c), .04)), rgba(10, 19, 15, .72); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 18px 36px -20px rgba(0, 0, 0, .85); transition: border-color .25s ease; }
+.skill-info.set { border-color: rgba(var(--c), .55); }
+.skill-info .si { min-width: 0; }
+.skill-info .lbl { color: rgb(var(--soft)); }
+.skill-info h3 { font: 700 18px/1.25 var(--disp); color: #eef5f0; margin-top: 6px; }
+.skill-info .si-desc { font-size: 14px; line-height: 1.6; color: var(--ink-2); margin-top: 6px; max-width: 80ch; text-wrap: pretty; }
+.skill-info .si-hint { font: 11px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); }
 
 /* Inventory */
 .v-grid { padding: 32px 40px 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
@@ -369,6 +406,20 @@ dialog.ov::backdrop { background: transparent; }
 #bp .ttl span { font: 11px var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--ink-3); }
 #bp iframe { flex: 1; width: 100%; border: 1px solid var(--line); border-radius: 16px; background: #05080b; }
 
+/* ---------- "Add skill" → hire-me window ---------- */
+dialog.hire { width: min(380px, calc(100% - 32px)); box-sizing: border-box; margin: auto; padding: 36px 26px 26px; border: 0; border-radius: 26px; color: var(--ink); text-align: center;
+  background: linear-gradient(152deg, rgba(232, 248, 238, .14), rgba(232, 248, 238, .04) 40%, rgba(5, 12, 8, .1)), rgba(12, 23, 17, .9);
+  box-shadow: 0 40px 90px -20px rgba(0, 0, 0, .85), inset 0 1px 0 rgba(255, 255, 255, .24), inset 0 0 0 1px rgba(255, 255, 255, .08); }
+dialog.hire[open] { animation: hireIn .26s var(--ease); }
+dialog.hire::backdrop { background: rgba(3, 8, 6, .55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+dialog.hire[open]::backdrop { animation: ovIn .22s ease-out; }
+dialog.hire.closing { animation: hireOut .14s ease-in forwards; }
+dialog.hire.closing::backdrop { animation: ovOut .14s ease-in forwards; }
+.hire-msg { padding: 0 24px; font: 600 20px/1.35 var(--disp); color: #f0f7f2; text-wrap: balance; }
+.hire .hire-copy { width: 100%; margin-top: 22px; }
+.hire-x { position: absolute; top: 12px; right: 12px; appearance: none; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .16); background: rgba(255, 255, 255, .06); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2); color: #eef5f0; cursor: pointer; transition: background-color .18s ease, transform .18s var(--ease); }
+.hire-x .i { width: 16px; height: 16px; }
+
 /* ---------- pointer-only polish: touch screens get no sticky hover states ---------- */
 @media (hover: hover) and (pointer: fine) {
   .brand:hover { opacity: .72; }
@@ -380,7 +431,10 @@ dialog.ov::backdrop { background: transparent; }
   .card:not(.locked):hover { background-color: rgba(22, 40, 31, .74); }
   .card:not(.locked):hover .cov img { transform: scale(1.045); }
   .feat:hover .open .i, .next:hover > .i { transform: translateX(4px); }
-  .branch li span:hover { border-color: rgba(var(--c), .7); background-color: rgba(var(--c), .16); }
+  .branch li .skill:hover { border-color: rgba(var(--c), .7); background-color: rgba(var(--c), .16); }
+  .branch li .skill[aria-pressed="true"]:hover { background-color: rgba(var(--c), .3); }
+  .add-skill:hover { border-style: solid; background-color: rgba(var(--c), .28); }
+  .hire-x:hover { background-color: rgba(255, 255, 255, .14); }
   .links a:hover { background-color: rgba(30, 52, 41, .82); }
   .fab:hover { background-color: rgba(26, 38, 33, .72); border-color: rgba(255, 255, 255, .34); }
   .fab.crumb:hover { background-color: rgba(10, 17, 15, .46); border-color: rgba(255, 255, 255, .16); }
@@ -403,6 +457,7 @@ dialog.ov::backdrop { background: transparent; }
 .card:not(.locked):active, .feat:active, .next:active { transform: scale(.98); border-color: rgba(170, 214, 186, .7); background-color: rgba(30, 52, 41, .8); }
 .links a:active { background-color: rgba(30, 52, 41, .9); }
 .thumbs button:active { opacity: 1; border-color: var(--btn-bd-hi); }
+.branch li .skill:active, .add-skill:active, .hire-x:active { transform: scale(.97); transition-duration: 0s; }
 .tab:active, .seg button:active, .btn:active, .card:active, .feat:active, .next:active, .links a:active, .thumbs button:active, .fab:active, .ctl:active, .dl:active, .bp-btn:active, .ov-btn:active { transition-duration: 0s; }
 
 @media (min-width: 1500px) {
@@ -419,6 +474,12 @@ dialog.ov::backdrop { background: transparent; }
   .head { min-height: 60px; }
   .brand h1 { font-size: 19px; }
   .v-status, .v-skills, .v-grid, .v-contact { padding-top: 22px; }
+  /* Too short to split the screen: the list scrolls whole, and a picked skill's
+     description pins itself to the bottom. */
+  .v-skills { height: auto; display: block; }
+  .sk-cols { overflow: visible; }
+  .skill-info { margin-top: 12px; }
+  .skill-info.set { position: sticky; bottom: 12px; z-index: 5; background: linear-gradient(160deg, rgba(var(--c), .14), rgba(var(--c), .05)), #0a130f; }
   dialog.page { padding: 0; }
   .sheet { border-radius: 0; }
 }
@@ -461,7 +522,12 @@ dialog.ov::backdrop { background: transparent; }
   .portrait img { object-position: 50% 30%; transform: none; }
   .lead, .c-lead { font-size: 21px; }
   .focus { grid-template-columns: 1fr; }
-  .v-skills { grid-template-columns: minmax(0, 1fr); }
+  /* One long list. The description waits at its end and, once a skill is picked,
+     pins itself above the dock: solid, as nothing should show through it. */
+  .v-skills { height: auto; display: block; }
+  .sk-cols { overflow: visible; padding: 0; grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .skill-info { margin: 22px 0 0; min-height: 80px; padding: 14px 16px; background: linear-gradient(160deg, rgba(var(--c), .14), rgba(var(--c), .05)), #0a130f; }
+  .skill-info.set { position: sticky; bottom: calc(86px + env(safe-area-inset-bottom)); z-index: 5; }
   .v-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
   .v-contact { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .fb .two { grid-template-columns: 1fr; }
@@ -497,7 +563,7 @@ dialog.ov::backdrop { background: transparent; }
   .portrait { aspect-ratio: 3/4; }
   .portrait img { object-position: 50% 26%; transform: scale(1.08); transform-origin: 50% 26%; }
   .acts { flex-direction: column; }
-  .v-skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sk-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
   .sys { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
   .sys .mv { order: 0; }

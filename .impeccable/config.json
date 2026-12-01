@@ -110,6 +110,33 @@
         ],
         "createdAt": "2026-11-13T21:21:48.792Z",
         "reason": "Claude: incumbent identity, hatching marks locked inventory slots and the grid on the See Blueprint button depicts blueprint paper"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "site/app.css"
+        ],
+        "createdAt": "2026-12-01T20:17:23.839Z",
+        "reason": "Erik asked (2026-12-01) for a simple grid behind each skill column on hover as a placeholder until he adds his own images (data.js bg)"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-01T20:17:23.860Z",
+        "reason": "Erik asked (2026-12-01) for a simple grid behind each skill column on hover as a placeholder until he adds his own images (data.js bg)"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "i.html"
+        ],
+        "createdAt": "2026-12-01T20:17:23.878Z",
+        "reason": "Erik asked (2026-12-01) for a simple grid behind each skill column on hover as a placeholder until he adds his own images (data.js bg)"
       }
     ]
   }

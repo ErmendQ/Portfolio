@@ -28,7 +28,7 @@ Static files on GitHub Pages (erikthomas.dev), no build step, no dependencies.
 - Whatever animates is at most one screen in size (transform, opacity, or a blur on
   that bounded layer). The wallpaper's slight blur is baked in by `optimize-media.py`.
 - Glass budget: only the menu shell, the phone dock and the floating page buttons run a
-  real `backdrop-filter`. Everything on top of glass is a translucent plate, and phones
+  real `backdrop-filter` (plus the hire-me window's backdrop, only while it is open). Everything on top of glass is a translucent plate, and phones
   use the pre-blurred `wall-*-frost.webp` twin instead of a live blur. Keep it that way.
 - Functional text never goes below 11px.
 - `support.js` only serves the two `.dc.html` design files; the site does not load it.
