@@ -196,15 +196,13 @@ html:not(.js) .stage, html:not(.js) .dock { display: none; }
 .v-skills { box-sizing: border-box; height: 100%; display: flex; flex-direction: column; gap: 12px; padding: 18px 28px 26px; }
 .sk-cols { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: start; padding: 12px; }
 .branch { position: relative; isolation: isolate; }
-/* Behind the column while it is hovered: a plain grid, or the branch's own image (data.js `bg`). */
+/* Behind the column while it is hovered: a plain tinted panel, or the branch's own image (data.js `bg`). */
 .branch .bg { position: absolute; inset: -12px; z-index: -1; border-radius: 22px; pointer-events: none; opacity: 0; transition: opacity .15s ease;
-  border: 1px solid rgba(var(--c), .28);
-  background: linear-gradient(rgba(var(--c), .15) 1px, transparent 1px) 0 0 / 22px 22px, linear-gradient(90deg, rgba(var(--c), .15) 1px, transparent 1px) 0 0 / 22px 22px, rgba(var(--c), .07); }
+  border: 1px solid rgba(var(--c), .28); background: rgba(var(--c), .07); }
 .branch .bg.img { background: center / cover no-repeat; }
 .branch .bg.img::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: rgba(6, 12, 9, .5); }
 .branch .top { border: 1px solid rgba(var(--c), .46); background: rgba(var(--c), .17); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 14px 26px -18px rgba(0, 0, 0, .8); border-radius: 16px; padding: 13px 14px 12px; }
 .branch .title { font: 700 12.5px var(--disp); letter-spacing: .13em; text-transform: uppercase; color: rgb(var(--soft)); text-wrap: pretty; }
-.branch .note { font: 11px var(--mono); letter-spacing: .12em; color: var(--ink-3); margin-top: 6px; text-transform: uppercase; }
 .branch .stem { width: 1px; height: 14px; margin-left: 22px; background: rgba(var(--c), .4); }
 .branch ul { position: relative; list-style: none; margin: 0; padding: 0 0 0 22px; display: flex; flex-direction: column; gap: 7px; }
 .branch ul::before { content: ''; position: absolute; left: 22px; top: 0; bottom: 21px; width: 1px; background: rgba(var(--c), .4); }
@@ -231,8 +229,8 @@ html:not(.js) .stage, html:not(.js) .dock { display: none; }
 .skill-info { --c: 190, 225, 203; --soft: 214, 236, 222; flex: none; margin: 0 12px; min-height: 96px; box-sizing: border-box; display: flex; align-items: center; padding: 16px 22px; border-radius: 18px; border: 1px solid rgba(var(--c), .22); background: linear-gradient(160deg, rgba(var(--c), .12), rgba(var(--c), .04)), rgba(10, 19, 15, .72); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 18px 36px -20px rgba(0, 0, 0, .85); transition: border-color .25s ease; }
 .skill-info.set { border-color: rgba(var(--c), .55); }
 .skill-info .si { min-width: 0; }
-.skill-info .lbl { color: rgb(var(--soft)); }
-.skill-info h3 { font: 700 18px/1.25 var(--disp); color: #eef5f0; margin-top: 6px; }
+.skill-info .proj { font-weight: 700; color: rgb(var(--soft)); }
+.skill-info h3 { font: 700 18px/1.25 var(--disp); color: #eef5f0; }
 .skill-info .si-desc { font-size: 14px; line-height: 1.6; color: var(--ink-2); margin-top: 6px; max-width: 80ch; text-wrap: pretty; }
 .skill-info .si-hint { font: 11px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); }
 

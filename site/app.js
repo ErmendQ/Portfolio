@@ -120,14 +120,19 @@ const isSel = (bi, si) => !!st.skill && st.skill[0] === bi && st.skill[1] === si
 function skillInfo() {
   if (!st.skill) return '<div class="si"><p class="si-hint">' + tt('Select a skill to see description') + '</p></div>';
   const b = S.skills[st.skill[0]], [name, desc] = b.items[st.skill[1]];
-  return '<div class="si"><div class="lbl">' + tt(b.title) + '</div><h3>' + tt(name) + '</h3><p class="si-desc">' + tt(desc) + '</p></div>';
+  return '<div class="si"><h3>' + tt(name) + '</h3><p class="si-desc">' + withProjects(tt(desc)) + '</p></div>';
 }
+/* Project names mentioned in a description stand out in the column's colour. Longest
+   first, so "Faceless Mobile" wins over "Faceless". */
+const projNames = projects.map((p) => esc(p.name)).sort((a, b) => b.length - a.length);
+const projRe = new RegExp('(' + projNames.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'g');
+const withProjects = (h) => h.replace(projRe, '<b class="proj">$1</b>');
 const infoTint = () => (st.skill ? '--c:' + S.skills[st.skill[0]].rgb + '; --soft:' + S.skills[st.skill[0]].soft : '');
 function vSkills() {
   return '<div class="v-skills"><div class="sk-cols">' + S.skills.map((b, bi) =>
     '<section class="branch' + (st.skill && st.skill[0] === bi ? ' on' : '') + '" style="--c:' + b.rgb + '; --soft:' + b.soft + '">' +
       '<div class="bg' + (b.bg ? ' img" style="background-image:url(' + esc(b.bg) + ')' : '') + '" aria-hidden="true"></div>' +
-      '<div class="top"><h2 class="title">' + tt(b.title) + '</h2><div class="note">' + tt(b.note) + '</div></div>' +
+      '<div class="top"><h2 class="title">' + tt(b.title) + '</h2></div>' +
       '<div class="stem"></div>' +
       '<ul>' + b.items.map(([name], si) => '<li><button type="button" class="skill" data-act="skill" data-b="' + bi + '" data-s="' + si + '" aria-pressed="' + isSel(bi, si) + '">' + tt(name) + '</button></li>').join('') + '</ul>' +
       '<div class="add"><button type="button" class="add-skill" data-act="hire">' + icon('plus') + '<span>' + tt('Add skill') + '</span></button></div>' +
@@ -145,10 +150,9 @@ function pickSkill(bi, si, btn) {
   info.style.cssText = infoTint();
   info.classList.toggle('set', !!st.skill);
   info.innerHTML = skillInfo();
-  if (!st.skill || !mqPhone.matches) {
-    if (!still()) info.firstElementChild.animate([{ opacity: 0, transform: 'translateY(5px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: EASE });
-    return;
-  }
+  /* The new text comes into focus, the same blur-in as a tab change. */
+  if (!still()) info.firstElementChild.animate([{ opacity: 0, filter: 'blur(14px)', transform: 'scale(1.012)' }, { opacity: 1, filter: 'blur(0px)', transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.3, .7, .3, 1)' });
+  if (!st.skill || !mqPhone.matches) return;
   /* Phone: the panel has just pinned itself above the dock; slide it in, and keep the
      skill that was tapped clear of it. */
   if (!was && !still()) info.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: EASE });
@@ -608,6 +612,8 @@ function panel(tab) {
    opening over it, a swipe back), so nothing should move or take focus. */
 function showTab(tab, quiet) {
   const el = panel(tab);
+  /* Leaving Skills puts its description back to the "select a skill" prompt. */
+  if (st.tab === 'skills' && tab !== 'skills' && st.skill) { st.skill = null; panels.skills.innerHTML = vSkills(); }
   st.tab = tab;
   if (tab === 'inventory') st.invSeen = true;
   Object.keys(panels).forEach((k) => panels[k].classList.toggle('off', k !== tab));

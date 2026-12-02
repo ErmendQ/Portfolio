@@ -30,39 +30,44 @@ window.SITE = {
      bg: optional image shown behind the column on hover, e.g. bg: 'assets/skills-design.jpg';
      without one a plain grid is drawn. */
   skills: [
-    { title: 'Gameplay Systems', note: 'What I build', rgb: '178,86,79', soft: '234,176,168',
+    { title: 'Gameplay Systems', rgb: '178,86,79', soft: '234,176,168',
       items: [
-        ['Combat systems', 'Designing and building how fighting works: attacks, hit detection, damage, health, enemy reactions and the timing that makes each hit feel good.'],
-        ['Inventory & crafting', 'Systems for picking up, storing, using and combining items: slot grids, item data, stacking, recipes and the UI that ties them together.'],
-        ['Character controllers', 'How the player moves and responds to input: walking, sprinting, jumping, crouching, camera handling and the feel of the controls.'],
-        ['AI behaviour trees', 'Making non-player characters decide what to do using behaviour trees or state trees: patrolling, chasing, reacting to the player and switching between tasks.'],
-        ['Progression & economy', 'How players grow and what they earn and spend over a game: unlocks, experience, currencies, rewards and keeping them balanced.'],
-        ['Save systems', 'Storing and restoring the game’s state, so progress, settings and world changes survive between sessions.'],
+        ['Combat systems', 'Designing and building how fighting works: attacks, hit detection, damage, health, enemy reactions and the timing that makes each hit feel good. I\'m most experienced in FPS combat, but I look forward to working on all kinds of combat, whether TPS, RTS, turn-based, soulslike or something entirely new.'],
+        ['Inventory & crafting', 'Systems for picking up, storing, using and combining items: slot grids, item data, stacking, recipes and the UI that ties them together. I especially enjoy organising item and crafting databases.'],
+        ['Character controllers', 'How the player moves and responds to input: walking, sprinting, jumping, crouching, camera handling and the satisfying feel of the controls.'],
+        ['AI behaviour trees', 'Making NPCs decide what to do using pure code, behaviour trees or state trees: patrolling, chasing, reacting to the player and switching between tasks. For an example of Unreal\u2019s State Tree system, see Faceless Mobile.'],
+        ['Progression & economy', 'How players grow and what they earn and spend over a game: unlocks, experience, currencies, rewards, and tweaking them until they feel natural and balanced.'],
+        ['Save systems', 'Storing and restoring the game’s state, so progress, settings and world changes survive between sessions. For a well worked-out save system, see Survival Horror Inventory.'],
         ['Physics interactions', 'Gameplay built on the physics engine: objects that can be grabbed, thrown, poured or knocked over, and how they react to the player.'],
         ['Ability frameworks', 'Reusable structures for skills and powers: activation, cooldowns, costs and effects, so new abilities can be added without rewriting the system.']
       ] },
-    { title: 'Engines & Tools', note: 'Where I build it', rgb: '186,152,72', soft: '238,214,152',
+    { title: 'Engines & Tools', rgb: '186,152,72', soft: '238,214,152',
       items: [
-        ['Unreal Engine', 'Epic Games’ engine for building games: levels, Blueprints, C++, materials, animation and packaging builds.'],
+        ['Unreal Engine', 'Epic Games’ engine for building games: levels, Blueprints, C++, materials, animation and packaging builds. I\'ve been using it since version 4.10, and it’s my personal favourite.'],
         ['Unity', 'A cross-platform game engine scripted in C#, widely used for indie, mobile and VR projects.'],
         ['GameMaker', 'A 2D-focused engine for fast prototyping and small games, scripted in its own GML language.'],
         ['Perforce', 'Version control built for large game projects and binary assets, with file locking so two people don’t edit the same asset at once.'],
         ['Git', 'Version control for tracking changes, branching and merging work, and collaborating on a shared codebase.'],
         ['YouTrack', 'JetBrains’ issue tracker for planning tasks, logging bugs and following a team’s progress.'],
-        ['Jira', 'Atlassian’s project management tool for sprints, backlogs and bug tracking in agile teams.'],
         ['Trello', 'A lightweight board of cards and columns for organising tasks and keeping a small team in sync.'],
         ['Miro', 'An online whiteboard for brainstorming, mapping out systems and flows, and planning together.'],
-        ['Figma', 'A design tool for UI mock-ups and wireframes, used to plan menus and HUDs before building them in engine.'],
-        ['Blender (basics)', 'Free 3D software for modelling, used for simple props, blockout meshes and quick fixes to assets.']
+        ['Blender (basics)', 'Free 3D software for modelling, used for simple props, blockout meshes and quick fixes to assets.'],
+        ['DaVinci Resolve', 'Video editing and colour grading software, used to cut gameplay footage, trailers and showcase videos.'],
+        ['Adobe Illustrator', 'Vector graphics software for logos, icons and UI elements that stay sharp at any size.'],
+        ['Adobe Audition', 'Audio editing software for recording, cleaning up and mixing sound effects, voice lines and music.']
       ] },
-    { title: 'Languages', note: 'How I build it', rgb: '110,168,130', soft: '196,234,208',
+    { title: 'Languages & Platforms', rgb: '110,168,130', soft: '196,234,208',
       items: [
         ['Blueprints', 'Unreal Engine’s visual scripting system: building gameplay logic by connecting nodes instead of writing code.'],
         ['C#', 'A general-purpose programming language, and the scripting language of Unity.'],
         ['C++', 'A high-performance programming language, used for Unreal Engine’s core systems and performance-critical gameplay code.'],
-        ['Python', 'A scripting language used for tools, automation and pipeline tasks, including scripting inside game editors.']
+        ['Python', 'A scripting language used for tools, automation and pipeline tasks, including scripting inside game editors.'],
+        ['Windows', 'Building, packaging and testing games for Windows PCs, the main platform for most PC releases.'],
+        ['Mac', 'Building and testing games for macOS, including Apple-specific build settings and hardware.'],
+        ['Android', 'Developing for Android phones and tablets: touch controls, mobile UI and performance on a wide range of devices.'],
+        ['VR', 'Developing for virtual reality headsets: motion controls, comfortable movement and interactions built for presence.']
       ] },
-    { title: 'Design', note: 'The other half', rgb: '92,140,176', soft: '186,214,238',
+    { title: 'Design', rgb: '92,140,176', soft: '186,214,238',
       items: [
         ['Systems design', 'Designing the rules and mechanics of a game and how they interact, so the systems together create the intended experience.'],
         ['Level blockout', 'Building a rough, playable version of a level from simple shapes to test layout, flow and pacing before any art is made.'],
@@ -526,6 +531,13 @@ window.SITE = {
       engine: 'Unreal',
       year: '2026',
       tags: ['2026', 'Unreal', 'Simulation', 'Turn-based strategy']
+    },
+    {
+      slot: '14',
+      name: 'Survival Horror Inventory',
+      engine: 'Unreal',
+      year: '2026',
+      tags: ['2026', 'Unreal', 'Horror']
     }
   ],
   hu: {
@@ -555,13 +567,9 @@ window.SITE = {
     Collaboration: 'Együttműködés',
     'Comfortable owning a feature end to end with designers, artists and audio.': 'Otthonosan viszek végig egy funkciót az elejétől a végéig, tervezőkkel, grafikusokkal és hangosokkal együtt.',
     'Gameplay Systems': 'Gameplay rendszerek',
-    'What I build': 'Amit építek',
     'Engines & Tools': 'Motorok és eszközök',
-    'Where I build it': 'Amiben építem',
-    Languages: 'Nyelvek',
-    'How I build it': 'Ahogy építem',
+    'Languages & Platforms': 'Nyelvek és platformok',
     Design: 'Tervezés',
-    'The other half': 'A másik fele',
     'Combat systems': 'Harcrendszerek',
     'Inventory & crafting': 'Leltár és craftolás',
     'Character controllers': 'Karaktervezérlők',
