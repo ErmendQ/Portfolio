@@ -226,8 +226,9 @@ html:not(.js) .stage, html:not(.js) .dock { display: none; }
   .branch.on .bg { opacity: 1; transition-duration: .25s; }
 }
 /* The picked skill's description, tinted with its column's colour. */
-.skill-info { --c: 190, 225, 203; --soft: 214, 236, 222; flex: none; margin: 0 12px; min-height: 96px; box-sizing: border-box; display: flex; align-items: center; padding: 16px 22px; border-radius: 18px; border: 1px solid rgba(var(--c), .22); background: linear-gradient(160deg, rgba(var(--c), .12), rgba(var(--c), .04)), rgba(10, 19, 15, .72); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 18px 36px -20px rgba(0, 0, 0, .85); transition: border-color .25s ease; }
-.skill-info.set { border-color: rgba(var(--c), .55); }
+.skill-info { --c: 190, 225, 203; --soft: 214, 236, 222; flex: none; margin: 0 12px; box-sizing: border-box; display: flex; align-items: center; padding: 10px 18px; border-radius: 18px; border: 1px solid rgba(var(--c), .22); background: linear-gradient(160deg, rgba(var(--c), .12), rgba(var(--c), .04)), rgba(10, 19, 15, .72); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 18px 36px -20px rgba(0, 0, 0, .85); transition: border-color .25s ease; }
+/* Empty, it is a slim one-line hint; it grows once a skill is picked. */
+.skill-info.set { border-color: rgba(var(--c), .55); min-height: 96px; padding: 16px 22px; }
 .skill-info .si { min-width: 0; }
 .skill-info .proj { font-weight: 700; color: rgb(var(--soft)); }
 .skill-info h3 { font: 700 18px/1.25 var(--disp); color: #eef5f0; }
@@ -524,8 +525,8 @@ dialog.hire.closing::backdrop { animation: ovOut .14s ease-in forwards; }
      pins itself above the dock: solid, as nothing should show through it. */
   .v-skills { height: auto; display: block; }
   .sk-cols { overflow: visible; padding: 0; grid-template-columns: minmax(0, 1fr); gap: 22px; }
-  .skill-info { margin: 22px 0 0; min-height: 80px; padding: 14px 16px; background: linear-gradient(160deg, rgba(var(--c), .14), rgba(var(--c), .05)), #0a130f; }
-  .skill-info.set { position: sticky; bottom: calc(86px + env(safe-area-inset-bottom)); z-index: 5; }
+  .skill-info { margin: 22px 0 0; padding: 10px 16px; background: linear-gradient(160deg, rgba(var(--c), .14), rgba(var(--c), .05)), #0a130f; }
+  .skill-info.set { position: sticky; bottom: calc(86px + env(safe-area-inset-bottom)); z-index: 5; min-height: 80px; padding: 14px 16px; }
   .v-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
   .v-contact { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .fb .two { grid-template-columns: 1fr; }
