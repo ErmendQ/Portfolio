@@ -99,8 +99,8 @@ function vStatus() {
     '</div>' +
     '<div class="col wide">' +
       '<div><div class="lbl">' + tt('Profile') + '</div>' +
-        '<p class="lead">' + tt('I design and build complex gameplay systems that feel simple in the hand — polished and fine-tuned until the intended player experience is achieved.') + '</p>' +
-        '<p class="intro">' + tt('Based in Budapest. I work across design and code: prototyping the mechanic, writing the systems that hold it up, then spending the long tail on feel — timings, input buffers, feedback, the hundred small corrections that turn a working feature into an entertaining one.') + '</p></div>' +
+        '<p class="lead">' + tt('I research, design and build both simple and complex gameplay systems, which I then fine-tune until the best player experience is achieved.') + '</p>' +
+        '<p class="intro">' + tt('During my studies I’ve worked on a variety of projects: some commissioned by clients, some graded electives and some passion projects, all of which can be found in my inventory. Across them I’ve been growing in my role as a designer and gameplay programmer, and I’d highlight the following as my strongest areas:') + '</p></div>' +
       '<div class="focus">' + cells(S.focus) + '</div>' +
       '<div><div class="lbl">' + tt('Highlighted project') + '</div>' +
         '<a class="feat" href="#inventory/' + f.id + '" data-open="' + f.id + '">' +
@@ -930,6 +930,71 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   addEventListener('pointermove', (e) => { px = e.clientX; py = e.clientY; if (!raf && !still()) raf = requestAnimationFrame(paint); }, { passive: true });
 }
 
+/* ---------- fireflies: faint orbs in the wallpaper's dark gaps, behind the glass ---------- */
+/* Desktop only, and 30 fps at most: every frame makes the menu's glass blur again. */
+function fireflies() {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const MW = 64, MH = 36;   /* cells of the darkness map laid over the screen */
+  const img = $('.wall img');
+  const layer = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h }).getContext('2d');
+  const g = layer(1, 1), cv = g.canvas, orb = layer(128, 128);
+  let dark = [], gaps = [], flies = [], box, last = 0, wait = 0;
+  cv.className = 'flies'; cv.setAttribute('aria-hidden', 'true');
+  $('.frost').after(cv);
+
+  orb.fillStyle = orb.createRadialGradient(64, 64, 0, 64, 64, 64);
+  [[0, .9], [.12, .62], [.25, .26], [.45, .09], [.7, .02], [1, 0]].forEach(([at, a]) => orb.fillStyle.addColorStop(at, 'rgba(222, 238, 150, ' + a + ')'));
+  orb.fillRect(0, 0, 128, 128);
+
+  const born = (age) => {
+    const c = gaps[Math.random() * gaps.length | 0];
+    return {
+      x: (c % MW + Math.random()) / MW * cv.width, y: ((c / MW | 0) + Math.random()) / MH * cv.height,
+      a: Math.random() * 7, b: Math.random() * 7, size: 34 + Math.random() * 28, life: 8 + Math.random() * 8, age, lit: 0
+    };
+  };
+  /* Read the wallpaper as it is cropped right now: its darkest third is where they live. */
+  const survey = () => {
+    const W = cv.width = innerWidth, H = cv.height = innerHeight;
+    const k = Math.max(W / img.naturalWidth, H / img.naturalHeight);
+    const w = img.naturalWidth * k / W * MW, h = img.naturalHeight * k / H * MH;
+    const map = layer(MW, MH), lum = [];
+    map.drawImage(img, (MW - w) / 2, (MH - h) / 2, w, h);
+    const px = map.getImageData(0, 0, MW, MH).data;
+    for (let i = 0; i < px.length; i += 4) lum.push(px[i] * .3 + px[i + 1] * .59 + px[i + 2] * .11);
+    const by = [...lum].sort((a, b) => a - b), lo = by[by.length * .35 | 0], hi = by[by.length * .6 | 0];
+    dark = lum.map((l) => Math.min(1, Math.max(0, (hi - l) / (hi - lo || 1))));
+    gaps = [...dark.keys()].filter((i) => dark[i] === 1);
+    box = shell.getBoundingClientRect();
+    flies = Array.from({ length: gaps.length && Math.min(24, W * H / 140000) }, () => born(Math.random() * 12));
+  };
+  const tick = (now) => {
+    requestAnimationFrame(tick);
+    if (now - last < 32 || mqPhone.matches || still() || html.classList.contains('page-settled')) return;
+    const dt = Math.min(.1, (now - last) / 1000);
+    last = now;
+    g.clearRect(0, 0, cv.width, cv.height);
+    flies.forEach((f, i) => {
+      if ((f.age += dt) > f.life) f = flies[i] = born(0);
+      const t = f.age;
+      const x = f.x + 30 * Math.sin(t * .35 + f.a) + 12 * Math.sin(t * .9 + f.b);
+      const y = f.y + 22 * Math.sin(t * .3 + f.b) + 9 * Math.cos(t * .8 + f.a);
+      /* Over a leaf it goes out, as if it had slipped behind it. */
+      f.lit += ((dark[(y / cv.height * MH | 0) * MW + (x / cv.width * MW | 0)] || 0) - f.lit) * dt * 2;
+      /* The glass would blur a dot this small away, so under it the dot swells into a glow. */
+      const deep = Math.min(1, Math.max(0, Math.min(x - box.left, box.right - x, y - box.top, box.bottom - y) / 60));
+      const s = f.size * (1 + 4 * deep);
+      g.globalAlpha = .42 * f.lit * Math.sin(Math.PI * t / f.life) * (.6 + .4 * Math.sin(t * 1.3 + f.b));
+      g.drawImage(orb.canvas, x - s / 2, y - s / 2, s, s);
+    });
+  };
+  const later = () => { clearTimeout(wait); wait = setTimeout(survey, 200); };
+  img.addEventListener('load', later);   /* another crop of the wallpaper was picked */
+  addEventListener('resize', later);
+  if (img.complete) survey();
+  requestAnimationFrame(tick);
+}
+
 /* ---------- start ---------- */
 const relayout = () => placeBar();
 new ResizeObserver(relayout).observe($('#head'));
@@ -945,6 +1010,7 @@ route(true);
    each is as quick as every later one and the inventory's covers are already loaded. */
 (window.requestIdleCallback || ((f) => setTimeout(f, 500)))(() => {
   if (!(navigator.connection && navigator.connection.saveData)) TABS.forEach(panel);
+  fireflies();
 });
 
 (() => {

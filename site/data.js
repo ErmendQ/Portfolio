@@ -488,11 +488,12 @@ window.SITE = {
         ['Duration', '4 months']
       ],
       systems: [
-        { title: 'Inventory & Controls' },
-        { title: 'Items' },
-        { title: 'Crafting' },
-        { title: 'Storage' },
-        { title: 'Saving' }
+        { title: 'Inventory & Controls', media: ['survival-horror-inventory-sys01-controls.mp4', 'survival-horror-inventory-sys01-menu.png', 'survival-horror-inventory-sys01-backpacks.png'] },
+        { title: 'Items & Inspection', media: ['survival-horror-inventory-sys02-inspection.mp4', 'survival-horror-inventory-sys02-items.png', 'survival-horror-inventory-sys02-slots.png', 'survival-horror-inventory-sys02-pickup.png'] },
+        { title: 'Item Use & Unlocking', media: ['survival-horror-inventory-unlocking-doors.png', 'survival-horror-inventory-unlocking-clip.mp4', 'survival-horror-inventory-unlocking-key.png'] },
+        { title: 'Crafting', media: ['survival-horror-inventory-sys03-crafting.mp4', 'survival-horror-inventory-sys03-menu.png'] },
+        { title: 'Storage', media: ['survival-horror-inventory-sys04-boxes.png', 'survival-horror-inventory-sys04-storage.mp4', 'survival-horror-inventory-sys04-stack.png', 'survival-horror-inventory-sys04-scraps.png', 'survival-horror-inventory-sys04-ammo.png'] },
+        { title: 'Saving', media: ['survival-horror-inventory-saving-slots.png', 'survival-horror-inventory-saving-station.png'] }
       ]
     },
     {
@@ -577,8 +578,8 @@ window.SITE = {
     'LOADING PROFILE — E. THOMAS': 'PROFIL BETÖLTÉSE — E. THOMAS',
     READY: 'KÉSZ',
     Profile: 'Profil',
-    'I design and build complex gameplay systems that feel simple in the hand — polished and fine-tuned until the intended player experience is achieved.': 'Összetett gameplay rendszereket tervezek és építek, amelyek kézbe véve mégis egyszerűnek hatnak — addig csiszolom őket, amíg a játékos pontosan azt éli át, amit szántam neki.',
-    'Based in Budapest. I work across design and code: prototyping the mechanic, writing the systems that hold it up, then spending the long tail on feel — timings, input buffers, feedback, the hundred small corrections that turn a working feature into an entertaining one.': 'Budapesten élek. Tervezés és kód között mozgok: előbb prototípust építek a mechanikából, aztán megírom az alatta lévő rendszereket, a maradék időt pedig a játékérzetre fordítom — időzítések, input bufferek, visszajelzések, az a száz apró igazítás, amitől egy működő funkció szórakoztatóvá válik.',
+    'I research, design and build both simple and complex gameplay systems, which I then fine-tune until the best player experience is achieved.': 'Egyszerű és összetett gameplay rendszereket kutatok, tervezek és építek, majd addig finomhangolom őket, amíg a lehető legjobb játékosélményt nem nyújtják.',
+    'During my studies I’ve worked on a variety of projects: some commissioned by clients, some graded electives and some passion projects, all of which can be found in my inventory. Across them I’ve been growing in my role as a designer and gameplay programmer, and I’d highlight the following as my strongest areas:': 'A tanulmányaim alatt sokféle projekten dolgoztam: voltak köztük megrendelésre készült munkák, osztályzott választható tárgyak és hobbiprojektek is, ezek mind megtalálhatók a leltáramban. Közben folyamatosan fejlődtem tervezőként és gameplay programozóként, a legerősebb területeimnek pedig a következőket emelném ki:',
     'Highlighted project': 'Kiemelt projekt',
     'OPEN CASE STUDY →': 'ESETTANULMÁNY →',
     'Based in': 'Lakhely',
@@ -678,6 +679,8 @@ window.SITE = {
     'A reusable, slot-based inventory asset pack suitable for horror and puzzle games.': 'Újrahasználható, slot alapú leltárcsomag horror- és logikai játékokhoz.',
     'Originally created as an asset pack, then partially used and developed further in my project “Faceless”, this inventory system is designed to be modular and flexible: simply add a component to a player character and it is instantly equipped with a saved inventory and the controls for it.': 'Ez a leltárrendszer eredetileg asset-csomagként készült, később részben felhasználtam és továbbfejlesztettem a „Faceless” című projektemben. Moduláris és rugalmas: elég egyetlen komponenst hozzáadni a játékos karakteréhez, és az máris mentett leltárral és a hozzá tartozó irányítással rendelkezik.',
     'Inventory & Controls': 'Leltár és irányítás',
+    'Items & Inspection': 'Tárgyak és vizsgálat',
+    'Item Use & Unlocking': 'Tárgyhasználat és feloldás',
     'Crafting': 'Craftolás',
     'Storage': 'Tároló',
     'Saving': 'Mentés',
