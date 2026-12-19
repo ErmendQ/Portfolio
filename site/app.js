@@ -265,11 +265,10 @@ function vPage(p) {
           '<p class="summary">' + tt(p.summary || p.blurb) + '</p></div>' +
         (p.download ? '<a class="dl" href="' + esc(p.download) + '" target="_blank" rel="noopener">' + icon('down') + '<span>' + tt(dlLabel(p)) + '</span></a>' : '') +
         (p.meta ? '<div class="meta">' + cells(p.meta) + '</div>' : '') +
-        (p.built && p.built.length ? '<div><div class="sec-lbl">' + tt('What I built') + '</div><ul class="built">' + p.built.map((b) => '<li>' + tt(b) + '</li>').join('') + '</ul></div>' : '') +
       '</div>' +
     '</div>' +
     (sys.length ? '<section class="systems">' +
-      '<div class="sys-head"><div><div class="sec-lbl">' + tt('Systems breakdown') + '</div><h2 class="h2">' + tt('How it works under the hood') + '</h2></div><div class="count">' + count + '</div></div>' +
+      '<div class="sys-head"><div><div class="sec-lbl">' + tt('Systems breakdown') + '</div><h2 class="h2">' + tt('My work under the hood') + '</h2></div><div class="count">' + count + '</div></div>' +
       '<div class="sys-list">' + sys.map((s, i) =>
         '<article class="sys">' +
           '<div class="txt"><div class="idx">SYS ' + String(i + 1).padStart(2, '0') + '</div><h3>' + tt(s.title) + '</h3>' + (s.body ? '<p>' + tt(s.body) + '</p>' : '') +

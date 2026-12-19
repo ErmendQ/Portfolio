@@ -111,12 +111,6 @@ window.SITE = {
         ['Engine', 'Unreal Engine / Blueprints'],
         ['Duration', '4 months']
       ],
-      built: [
-        'Slot based classic horror inventory system',
-        'Horror events with basic combat',
-        'Linear puzzle based map design including level optimization',
-        'Main menu scene and intro cinematic'
-      ],
       systems: [
         {
           title: 'Slot based inventory',
@@ -180,7 +174,6 @@ window.SITE = {
         ['Engine', 'Unreal Engine / Blueprints'],
         ['Duration', '10 months']
       ],
-      built: ['Dynamic drink system', 'Tapping and pouring mechanics', 'Items interaction and management'],
       systems: [
         {
           title: 'Drink system',
@@ -225,12 +218,6 @@ window.SITE = {
         ['Team', '6 people'],
         ['Engine', 'Unreal Engine / Blueprints'],
         ['Duration', '6 months']
-      ],
-      built: [
-        'Replicated player character/controller',
-        'Various items with different functions and crafting',
-        'Various interactable stations and a dynamic interaction system',
-        'Minigames / Gimmicks'
       ],
       systems: [
         {
@@ -361,7 +348,6 @@ window.SITE = {
         ['Engine', 'Unreal / Blueprints / State Tree'],
         ['Duration', '4 months']
       ],
-      built: ['Recreated the Slenderman AI based on the original game', 'Optimized the game’s controls and UI/UX for mobile devices'],
       systems: [
         {
           title: 'Slenderman',
@@ -401,7 +387,6 @@ window.SITE = {
         ['Engine', 'Unreal / VR'],
         ['Duration', '3 months']
       ],
-      built: ['VR Interaction system', 'Objective driven easy gameplay'],
       systems: [
         {
           title: 'VR Controller and world',
@@ -430,6 +415,39 @@ window.SITE = {
     },
     {
       slot: '06',
+      name: 'Save the Century',
+      engine: 'Unreal',
+      year: '2026',
+      tags: ['2026', 'Unreal', 'Simulation', 'Turn-based strategy'],
+      cover: 'save-the-century-cover.png',
+      youtube: 'MCQ-jn7eElk',
+      download: 'https://drive.proton.me/urls/QSEG4JV514#LIWbqOpAhCpM',
+      blurb: 'A turn-based management game that lets a Dutch water authority play out its future policies.',
+      summary: 'A turn-based, strategic, management game created for Waterschap Noorderzijlvest in Groningen with the goal to help their board visualize and simulate the outcome of their future decisions and policies they introduce in their management area.',
+      meta: [
+        ['Role', 'Gameplay Programmer / Designer'],
+        ['Client', 'Waterschap Noorderzijlvest'],
+        ['Team', '5 people'],
+        ['Engine', 'Unreal Engine'],
+        ['Duration', '5 months']
+      ],
+      systems: [
+        {
+          title: 'Turn based player controller',
+          body: 'The controls are meant to be simple: everything works with either a mouse click or a pointer (for smart boards). Different control modes can be selected, allowing the player to select tiles, zoom in and out, move around the map or rotate the camera.\n\nThe game plays out over 75 in-game years, each year being a round. Every year the player has a certain amount of resources, which they can allocate to moving water to different parts of the management area to make sure the population is satisfied. A timeline shows the weather for each year, which can include changes in global water levels, as well as policy moments, where the player has to choose a new policy to introduce. These can be permanent modifiers or temporary changes.\n\nWater demand shows the yearly water usage of the population, which is consumed from the main water body at the end of each year. The player must use the pumping station at the edge of the management area to bring in new water from the sea.\n\nResource income scales with global population satisfaction. If that reaches 0, the game is over; if it is kept above 0 until the end of the century, the century is considered saved and the player wins.',
+          blueprint: ['BP_IWP_Character.uasset'],
+          media: ['save-the-century-cover.png']
+        },
+        {
+          title: 'Tiles',
+          body: 'There are different types of tiles across the map:\n— Grasslands: decorative, but they also serve as natural dykes around farmlands\n— Farmlands: must be kept safe from flooding\n— Urban: must also be kept from flooding, but needs normal water levels around it, representing the canals in Dutch cities\n— Water: rivers and lakes, whose water levels the player manages\n\nDifferent structures stand on the tiles:\n— Apartment buildings: give a tile a medium to high population, which must be kept happy by not flooding their tiles and by keeping the water tiles around them from drying out\n— Farmhouses: give a tile a low to medium population, which must be kept happy by not flooding the surrounding farmlands\n— Pumping stations: move water between two water bodies, but cost money to operate and can degrade over time, in which case additional resources must be spent on repairs',
+          blueprint: ['BP_Tile.uasset'],
+          media: ['save-the-century-sys02-tile-info.png', 'save-the-century-sys02-pumping-station.png']
+        }
+      ]
+    },
+    {
+      slot: '07',
       name: 'Procedural City Generator',
       engine: 'Unreal',
       year: '2024',
@@ -454,7 +472,31 @@ window.SITE = {
       ]
     },
     {
-      slot: '07',
+      slot: '08',
+      name: 'Survival Horror Inventory',
+      engine: 'Unreal',
+      year: '2026',
+      tags: ['2026', 'Unreal', 'Horror'],
+      cover: 'survival-horror-inventory-cover.png',
+      youtube: 'r51Grg5_owo',
+      blurb: 'A reusable, slot-based inventory asset pack suitable for horror and puzzle games.',
+      summary: 'Originally created as an asset pack, then partially used and developed further in my project “Faceless”, this inventory system is designed to be modular and flexible: simply add a component to a player character and it is instantly equipped with a saved inventory and the controls for it.',
+      meta: [
+        ['Role', 'Developer'],
+        ['Team', 'Solo development'],
+        ['Engine', 'Unreal Engine'],
+        ['Duration', '4 months']
+      ],
+      systems: [
+        { title: 'Inventory & Controls' },
+        { title: 'Items' },
+        { title: 'Crafting' },
+        { title: 'Storage' },
+        { title: 'Saving' }
+      ]
+    },
+    {
+      slot: '09',
       name: 'Dream Up',
       engine: 'Unreal',
       year: '2025',
@@ -468,34 +510,35 @@ window.SITE = {
         ['Engine', 'Unreal / Blueprints'],
         ['Duration', '1 month']
       ],
-      built: ['Side-scroller map design with a parallel world', 'Progression system', 'Platformer challenges'],
       systems: [
         {
           title: 'Parallel worlds',
-          body: 'The level exists twice — the waking map and its dream counterpart — laid out over the same footprint. Platforms that block the way in one world are the path forward in the other, so progress means reading both layouts at once and switching at the right spot.\n\nSwitching keeps the player’s position and momentum, which turns the swap itself into a platforming move: leap in one world, land in the other.',
+          body: 'The player can switch between two versions of the world: a regular dream and a nightmare. The first is nice, cozy and safe, while the other holds dangers and darkness. To get across the map and reach certain areas, however, the player must switch between the two, as the platforms differ in each world.',
           blueprint: [
             'BP_SideScrollingCharacter.uasset',
             'DreamFunctionLibrary.uasset',
             'BP_NightmarePlatform.uasset',
             'BP_NightmareTurret.uasset'
-          ]
+          ],
+          media: ['dream-up-sys01-awake.png', 'dream-up-sys01-dream.png']
         },
         {
           title: 'Progression',
-          body: 'Light collectibles are scattered along the route and drive the progression. Each one picked up feeds a counter that unlocks the next stretch of the map, so the player is always pulled a little further out than feels comfortable.\n\nGating the map this way keeps the platforming challenges optional in difficulty but mandatory in volume — the player chooses which routes to take, not whether to take them.',
-          blueprint: ['BP_PickUp.uasset', 'BP_CheckPoint.uasset', 'W_Skills.uasset']
+          body: 'Orbs are pickups scattered across the map. They also serve as points the player can spend on skill upgrades, which are either required to get through later areas or simply give an advantage.',
+          blueprint: ['BP_PickUp.uasset', 'BP_CheckPoint.uasset', 'W_Skills.uasset'],
+          media: ['dream-up-sys02-skills.png', 'dream-up-sys02-orbs.png']
         }
       ]
     },
     {
-      slot: '08',
+      slot: '10',
       name: 'CargoVR',
       engine: 'Unity',
       year: '2023',
       tags: ['2023', 'Unity', 'VR', 'Puzzle']
     },
     {
-      slot: '09',
+      slot: '11',
       name: 'FPS Pistol Pack',
       engine: 'Unreal',
       year: '2024',
@@ -503,14 +546,14 @@ window.SITE = {
       youtube: 'cZ9cMuSwHW8'
     },
     {
-      slot: '10',
+      slot: '12',
       name: 'My Terrarium',
       engine: 'Unreal',
       year: '2023',
       tags: ['2023', 'Unreal', 'Gardening']
     },
     {
-      slot: '11',
+      slot: '13',
       name: 'Untitled FPS',
       engine: 'Unreal',
       year: '2023',
@@ -518,26 +561,12 @@ window.SITE = {
       youtube: '8FR451sOyys'
     },
     {
-      slot: '12',
+      slot: '14',
       name: 'Haunted',
       engine: 'Unreal',
       year: '2022',
       tags: ['2022', 'Unreal', 'Endless Runner', 'Horror'],
       youtube: '_C1V8rwlVRA'
-    },
-    {
-      slot: '13',
-      name: 'Save the Century',
-      engine: 'Unreal',
-      year: '2026',
-      tags: ['2026', 'Unreal', 'Simulation', 'Turn-based strategy']
-    },
-    {
-      slot: '14',
-      name: 'Survival Horror Inventory',
-      engine: 'Unreal',
-      year: '2026',
-      tags: ['2026', 'Unreal', 'Horror']
     }
   ],
   hu: {
@@ -606,10 +635,8 @@ window.SITE = {
     Mobile: 'Mobil',
     'A fan-made mobile rework of the original game, combining two school projects focused on AI and mobile development.': 'Az eredeti játék rajongói mobilos újragondolása, amely két iskolai projektet ötvöz: egy MI-re és egy mobilfejlesztésre fókuszálót.',
     'The fan rework combines experimenting with Unreal’s State Tree system and AI behaviour with practising UI/UX design and development for mobile devices.\n\nThe gameplay stays the same: collect the pages and avoid the Slenderman, referred to here as Faceless.': 'A rajongói újragondolás az Unreal State Tree rendszerével és az MI viselkedésével való kísérletezést ötvözi a mobilos UI/UX-tervezés és -fejlesztés gyakorlásával.\n\nA játékmenet változatlan: gyűjtsd össze a lapokat, és kerüld el a Slendermant, akit itt Faceless néven ismersz.',
-    'Optimized the game’s controls and UI/UX for mobile devices': 'A játék irányításának és UI/UX-ének optimalizálása mobil eszközökre',
-    'What I built': 'Amit én építettem',
     'Systems breakdown': 'Rendszerek részletesen',
-    'How it works under the hood': 'Mi történik a motorháztető alatt',
+    'My work under the hood': 'A munkám bemutatva',
     'SEE BLUEPRINT': 'BLUEPRINT MEGNYITÁSA',
     'Blueprint viewer': 'Blueprint néző',
     Previous: 'Előző',
@@ -639,15 +666,27 @@ window.SITE = {
     Team: 'Csapat',
     Engine: 'Motor',
     Duration: 'Időtartam',
-    Client: 'Megbízó',
+    Client: 'Kliens',
     'Design & Programming': 'Tervezés és programozás',
     'Solo development': 'Egyedüli fejlesztés',
     'Designer / Programmer': 'Tervező / Programozó',
     '2 person team': '2 fős csapat',
     'Game Design & Programming': 'Játéktervezés és programozás',
     'Gameplay Programmer': 'Gameplay programozó',
+    'Turn based player controller': 'Körökre osztott játékosvezérlő',
+    Tiles: 'Mezők',
+    'A reusable, slot-based inventory asset pack suitable for horror and puzzle games.': 'Újrahasználható, slot alapú leltárcsomag horror- és logikai játékokhoz.',
+    'Originally created as an asset pack, then partially used and developed further in my project “Faceless”, this inventory system is designed to be modular and flexible: simply add a component to a player character and it is instantly equipped with a saved inventory and the controls for it.': 'Ez a leltárrendszer eredetileg asset-csomagként készült, később részben felhasználtam és továbbfejlesztettem a „Faceless” című projektemben. Moduláris és rugalmas: elég egyetlen komponenst hozzáadni a játékos karakteréhez, és az máris mentett leltárral és a hozzá tartozó irányítással rendelkezik.',
+    'Inventory & Controls': 'Leltár és irányítás',
+    'Crafting': 'Craftolás',
+    'Storage': 'Tároló',
+    'Saving': 'Mentés',
+    'The controls are meant to be simple: everything works with either a mouse click or a pointer (for smart boards). Different control modes can be selected, allowing the player to select tiles, zoom in and out, move around the map or rotate the camera.\n\nThe game plays out over 75 in-game years, each year being a round. Every year the player has a certain amount of resources, which they can allocate to moving water to different parts of the management area to make sure the population is satisfied. A timeline shows the weather for each year, which can include changes in global water levels, as well as policy moments, where the player has to choose a new policy to introduce. These can be permanent modifiers or temporary changes.\n\nWater demand shows the yearly water usage of the population, which is consumed from the main water body at the end of each year. The player must use the pumping station at the edge of the management area to bring in new water from the sea.\n\nResource income scales with global population satisfaction. If that reaches 0, the game is over; if it is kept above 0 until the end of the century, the century is considered saved and the player wins.': 'Az irányítás szándékosan egyszerű: minden működik egérkattintással vagy (okostáblán) mutatóval. Többféle irányítási mód választható, amelyekkel a játékos mezőket jelölhet ki, nagyíthat és kicsinyíthet, mozoghat a térképen vagy forgathatja a kamerát.\n\nA játék 75 játékbeli éven át tart, és minden év egy kör. A játékos évente meghatározott mennyiségű erőforrást kap, amelyet arra fordíthat, hogy vizet juttasson a kezelési terület különböző részeire, és így elégedetten tartsa a lakosságot. Egy idővonal mutatja az egyes évek időjárását, amely a globális vízszint változásával is járhat, valamint a döntési pontokat, ahol a játékosnak új szabályozást kell választania. Ezek lehetnek tartós módosítók vagy átmeneti változások.\n\nA vízigény a lakosság éves vízfogyasztását mutatja, amely minden év végén a fő víztestből kerül levonásra. A játékosnak a kezelési terület szélén álló szivattyúállomással kell új vizet hoznia a tengerből.\n\nAz erőforrás-bevétel a lakosság általános elégedettségével arányos. Ha ez 0-ra csökken, a játék véget ér; ha az évszázad végéig 0 felett marad, az évszázad megmenekült, és a játékos nyert.',
+    'There are different types of tiles across the map:\n— Grasslands: decorative, but they also serve as natural dykes around farmlands\n— Farmlands: must be kept safe from flooding\n— Urban: must also be kept from flooding, but needs normal water levels around it, representing the canals in Dutch cities\n— Water: rivers and lakes, whose water levels the player manages\n\nDifferent structures stand on the tiles:\n— Apartment buildings: give a tile a medium to high population, which must be kept happy by not flooding their tiles and by keeping the water tiles around them from drying out\n— Farmhouses: give a tile a low to medium population, which must be kept happy by not flooding the surrounding farmlands\n— Pumping stations: move water between two water bodies, but cost money to operate and can degrade over time, in which case additional resources must be spent on repairs': 'A térképen többféle mező található:\n— Füves terület: díszítőelem, de természetes gátként is szolgál a termőföldek körül\n— Termőföld: meg kell óvni az áradástól\n— Városi terület: szintén meg kell óvni az áradástól, de normál vízszintre van szüksége maga körül, ami a holland városok csatornáit jelképezi\n— Víz: folyók és tavak, amelyek vízszintjét a játékos szabályozza\n\nA mezőkön különböző építmények állnak:\n— Lakóházak: közepes vagy nagy népességet adnak a mezőnek, amely akkor marad elégedett, ha a mezőjét nem önti el a víz, és a környező vízmezők nem száradnak ki\n— Parasztházak: kis vagy közepes népességet adnak a mezőnek, amely akkor marad elégedett, ha a környező termőföldeket nem önti el a víz\n— Szivattyúállomások: két víztest között mozgatják a vizet, de az üzemeltetésük pénzbe kerül, és idővel leromolhatnak, ilyenkor a javításukra további erőforrásokat kell költeni',
+    'Gameplay Programmer / Designer': 'Gameplay programozó / Tervező',
     Developer: 'Fejlesztő',
     'Unreal / Blueprints / State Tree': 'Unreal / Blueprints / State Tree',
+    '5 people': '5 fő',
     '6 people': '6 fő',
     '8 people': '8 fő',
     '1 month': '1 hónap',
@@ -655,13 +694,11 @@ window.SITE = {
     '3 months': '3 hónap',
     '4 months': '4 hónap',
     'A rapid-prototyped project built around the words “dream” and “up” as its core theme.': 'Gyors prototípus, amelynek magját a „dream” és „up” szavak adták.',
-    'Side-scroller map design with a parallel world': 'Oldalnézetes pályatervezés párhuzamos világgal',
     'Parallel worlds': 'Párhuzamos világok',
     Progression: 'Fejlődés',
-    'The level exists twice — the waking map and its dream counterpart — laid out over the same footprint. Platforms that block the way in one world are the path forward in the other, so progress means reading both layouts at once and switching at the right spot.\n\nSwitching keeps the player’s position and momentum, which turns the swap itself into a platforming move: leap in one world, land in the other.': 'A pálya kétszer létezik — az éber világ és annak álombeli párja — ugyanarra az alaprajzra építve. Ami az egyik világban elzárja az utat, a másikban éppen az út maga, így a haladáshoz mindkét elrendezést egyszerre kell olvasni, és a megfelelő ponton váltani.\n\nA váltás megőrzi a játékos helyzetét és lendületét, így maga a világváltás is platformer-mozdulattá válik: az egyik világban ugrasz el, a másikban érsz földet.',
-    'Light collectibles are scattered along the route and drive the progression. Each one picked up feeds a counter that unlocks the next stretch of the map, so the player is always pulled a little further out than feels comfortable.\n\nGating the map this way keeps the platforming challenges optional in difficulty but mandatory in volume — the player chooses which routes to take, not whether to take them.': 'A fénygyűjtők végig ott vannak az útvonalon, és ők hajtják a fejlődést. Minden felvett darab egy számlálót töltöget, ami megnyitja a pálya következő szakaszát — a játékos így mindig egy kicsivel messzebb merészkedik, mint amit kényelmesnek érez.\n\nEz a kapuzás azt jelenti, hogy a platformer-kihívások nehézségben választhatók, mennyiségben viszont nem: a játékos azt döntheti el, melyik utat választja, nem azt, hogy választ-e egyáltalán.',
-    'Progression system': 'Fejlődési rendszer',
-    'Platformer challenges': 'Platformer kihívások',
+    'The player can switch between two versions of the world: a regular dream and a nightmare. The first is nice, cozy and safe, while the other holds dangers and darkness. To get across the map and reach certain areas, however, the player must switch between the two, as the platforms differ in each world.': 'A játékos a világ két változata között válthat: egy hétköznapi álom és egy rémálom között. Az első kellemes, otthonos és biztonságos, a másik viszont veszélyeket és sötétséget rejt. A pályán való átjutáshoz és bizonyos területek eléréséhez azonban váltania kell a kettő között, mert a platformok a két világban eltérnek.',
+    'Orbs are pickups scattered across the map. They also serve as points the player can spend on skill upgrades, which are either required to get through later areas or simply give an advantage.': 'A gömbök a pályán elszórt, felvehető tárgyak. Egyben pontként is szolgálnak, amelyeket a játékos képességfejlesztésekre költhet. Ezek vagy szükségesek a későbbi területeken való átjutáshoz, vagy egyszerűen csak előnyt adnak.',
+    '5 months': '5 hónap',
     '6 months': '6 hónap',
     '10 months': '10 hónap',
     Coop: 'Co-op',
@@ -676,10 +713,6 @@ window.SITE = {
     'Side scroller': 'Oldalnézetes',
     'Turn-based strategy': 'Körökre osztott stratégia',
     'A horror project demo featuring an old creepypasta, the Slenderman, and drawing inspiration from the classic horrors Resident Evil and Silent Hill.': 'Horror demó egy régi creepypasta, a Slender Man főszereplésével, a klasszikus horrorok — a Resident Evil és a Silent Hill — nyomdokain.',
-    'Slot based classic horror inventory system': 'Slot alapú, klasszikus horror leltárrendszer',
-    'Horror events with basic combat': 'Horror események alapszintű harcrendszerrel',
-    'Linear puzzle based map design including level optimization': 'Lineáris, rejtvényekre épülő pályatervezés, optimalizálással együtt',
-    'Main menu scene and intro cinematic': 'Főmenü jelenet és bevezető átvezető',
     'Slot based inventory': 'Slot alapú leltár',
     'The inventory screen is built on a slot based grid in the vein of Resident Evil. Items can be used, examined, combined or discarded. Examining an item opens a 3D preview the player can rotate to inspect. Combining highlights the items that pair into something new, and a separate craft menu lists the recipes already discovered.\n\nThe same screen holds the current objective and every document collected so far — clues about the world and its events that the player may need later. Hovering a document’s title displays its text in the centre of the screen.\n\nA missing poster appears in the bottom left once the player picks it up early in the game. Later it doubles as a visual indicator of the player’s sanity.': 'A leltárképernyő slot alapú rácsra épül, a Resident Evil szellemében. A tárgyakat használni, megvizsgálni, kombinálni vagy eldobni lehet. A vizsgálat 3D-s nézetet nyit, amelyben a játékos körbeforgathatja a tárgyat. Kombináláskor kiemelődnek azok a tárgyak, amelyek valami újjá állnak össze, a külön craft menü pedig a már felfedezett recepteket sorolja fel.\n\nUgyanezen a képernyőn található az aktuális cél és minden eddig összegyűjtött dokumentum — nyomok a világról és az eseményeiről, amelyekre a játékosnak később szüksége lehet. Egy dokumentum címe fölé húzva az egeret a szöveg a képernyő közepén jelenik meg.\n\nA bal alsó sarokban egy eltűnt személyt kereső plakát jelenik meg, miután a játékos a játék elején felveszi. Később ez mutatja vizuálisan a játékos mentális állapotát is.',
     'Scare sequencing': 'Ijesztések vezénylése',
@@ -690,17 +723,11 @@ window.SITE = {
     'The main menu is designed to hint at the world and at the main character through the substances, drawings and documents laid out on it.\n\nThe intro scene borrows the logic of endless runner games: it keeps generating the same road prefab and triggers events on a timer.\n\nThe main level is paced to slowly introduce new information, mechanics and scares, keeping the gameplay eventful while still giving the player enough time to play around and take in the environment — and exploration is rewarded.\n\nThe player can also interact with different objects to progress through the level, and has to work out which item or piece of information they need for each one.\n\nThe map is optimized as well: meshes and foliage use culling distances, lights and assets are unloaded as the player progresses, and certain areas behind them get locked.': 'A főmenü úgy készült, hogy a rajta látható szerekkel, rajzokkal és dokumentumokkal utaljon a világra és a főszereplőre.\n\nA bevezető jelenet az endless runner játékok logikáját használja: folyamatosan ugyanazt az útszakaszt generálja, és időzítve indítja az eseményeket.\n\nA főpálya tempója úgy van felépítve, hogy lassan vezesse be az új információkat, mechanikákat és ijesztő pillanatokat: eseménydús marad a játékmenet, de a játékosnak marad ideje kipróbálni a dolgokat és megélni a környezetet — a felderítés pedig jutalmat is ad.\n\nA játékos különböző tárgyakkal is interakcióba léphet a pályán való előrehaladáshoz, és ki kell találnia, melyik tárgyra vagy információra van ehhez szüksége.\n\nA pálya optimalizálva is van: a meshek és a foliage culling távolságot használnak, a fények és az assetek kikerülnek a memóriából, ahogy a játékos előrehalad, a mögötte lévő területek pedig lezáródnak.',
     'A calming VR world you explore without hands or controllers — built to hold a patient’s attention through medical treatment.': 'Nyugtató VR-világ, amelyet kéz és kontroller nélkül lehet bejárni — azért készült, hogy lekösse a páciens figyelmét az orvosi kezelés alatt.',
     'A school project built for the client VRelax: an interactive VR experience that asks nothing of the player’s hands. Patients undergoing treatments that would otherwise make them anxious are often unable — or unwilling — to hold a controller, so every interaction had to be reachable without one, and the world had to stay gentle enough to be a distraction rather than a demand.': 'Iskolai projekt a VRelax megbízásából: interaktív VR-élmény, amely semmit nem kér a játékos kezétől. A szorongató kezelésen áteső páciensek gyakran nem tudnak — vagy nem akarnak — kontrollert fogni, ezért minden interakciónak elérhetőnek kellett lennie anélkül is, a világnak pedig elég szelídnek kellett maradnia ahhoz, hogy elterelje a figyelmet, ne pedig követeljen.',
-    'VR Interaction system': 'VR interakciós rendszer',
-    'Objective driven easy gameplay': 'Célvezérelt, könnyed gameplay',
     'VR Controller and world': 'VR irányítás és világ',
     'Built on Unreal’s VR template, the pawn places the player in a series of different worlds and settings across the game.': 'Az Unreal VR sablonjára épülő pawn a játék során több különböző világba és helyszínre helyezi a játékost.',
     'Interactable items': 'Interaktív tárgyak',
     'A circular crosshair sits at the centre of the player’s HUD so they can always tell what is in the middle of the screen. Objects are interacted with by looking directly at them for a few seconds, and the progress is shown by a circular bar filling around the crosshair.': 'A HUD közepén kör alakú célkereszt ül, így a játékos mindig tudja, mi van a képernyő közepén. A tárgyakkal úgy lehet interakcióba lépni, hogy néhány másodpercig egyenesen rájuk néz; az előrehaladást a célkereszt körül töltődő körív mutatja.',
     'Set in a dystopian prison, you have to find a way to break out — alone, or with your fellow inmates.': 'Egy disztópikus börtönben kell megtalálnod a kiutat — egyedül vagy a rabtársaiddal együtt.',
-    'Replicated player character/controller': 'Replikált játékoskarakter és -vezérlő',
-    'Various items with different functions and crafting': 'Sokféle tárgy eltérő funkciókkal és craftolással',
-    'Various interactable stations and a dynamic interaction system': 'Többféle interaktív állomás és dinamikus interakciós rendszer',
-    'Minigames / Gimmicks': 'Minijátékok / gimmickek',
     Player: 'Játékos',
     'The player selects their character at the main menu before loading into the game. Each character has unique traits, listed in the selection menu.\n\nDuring play, players can review their character info, items and intel in the character menu.\n\nThe HUD displays:\n— Health\n— Inventory, including whether the equipped item is holstered\n— Item controls and hotkeys\n\nPlayers can walk, sprint, jump and toggle between crouching and standing. The stance is reflected on the HUD when relevant.\n\nFalling from higher floors causes fall damage scaled to the distance fallen. To replenish health, the player has to interact with a medical station.': 'A játékos a főmenüben választ karaktert, mielőtt betöltene a játékba. Minden karakternek egyedi tulajdonságai vannak, ezeket a választómenü sorolja fel.\n\nJáték közben a karaktermenüben lehet átnézni a karakter adatait, a tárgyakat és az összegyűjtött információkat.\n\nA HUD a következőket mutatja:\n— Életerő\n— Leltár, benne azzal, hogy a felszerelt tárgy el van-e téve\n— Tárgyvezérlők és gyorsbillentyűk\n\nA játékos sétálhat, futhat, ugorhat, és válthat guggolás és állás között. A testhelyzet ott jelenik meg a HUD-on, ahol számít.\n\nA magasabb emeletekről leesve a zuhanás hosszához mérten sebződik. Az életerőt orvosi állomásnál lehet feltölteni.',
     Items: 'Tárgyak',
@@ -714,18 +741,16 @@ window.SITE = {
     Multiplayer: 'Többjátékos mód',
     'Everything in the game is replicated and multiplayer ready. Players can create sessions with a lobby size of up to four. Others see active sessions in a server list and join from there. Once loaded into the server, the host can see how many players have joined and start the game for everyone once they are ready.\n\nWhen someone is downed — health reaching 0 — they are put in solitary. The remaining players can free them by either quiet or loud means.\n\nIf everyone ends up in solitary, the game is over.': 'A játékban minden replikált és többjátékosra kész. A játékosok legfeljebb négyfős lobbival hozhatnak létre szobát. A többiek a szerverlistában látják az aktív szobákat, és onnan csatlakoznak. A betöltés után a host látja, hányan léptek be, és amikor mindenki készen áll, elindíthatja a játékot.\n\nHa valaki kiesik — az életereje nullára csökken —, magánzárkába kerül. A többiek csendes vagy hangos úton szabadíthatják ki.\n\nHa mindenki magánzárkába kerül, a játéknak vége.',
     'Run a chaotic bar together with your friends.': 'Vezess egy kaotikus bárt a barátaiddal.',
-    'Dynamic drink system': 'Dinamikus italrendszer',
-    'Tapping and pouring mechanics': 'Csapolási és töltési mechanikák',
-    'Items interaction and management': 'Tárgyinterakció és -kezelés',
     'Drink system': 'Italrendszer',
     'Drinks are poured into glasses from either the beer tap or the bottles:\n— To pour a beer, the player places a keg under the tap, sets a glass on the drip tray and pulls the tap’s lever.\n— To pour wine or shots, the player sets glasses on the table and holds the bottle above them while pouring.\n\nWhen different drinks are mixed, the glass changes colour accordingly. The mix is tracked precisely, and guests are dissatisfied unless they are served exactly what they ordered. Drinks also go stale if they are not served shortly after being poured.': 'Az italok vagy a csapból, vagy az üvegekből kerülnek a poharakba:\n— Sör csapolásához a játékosnak hordót kell tennie a csap alá, poharat a csepegtetőtálcára, majd meghúzni a csap karját.\n— Bor vagy rövid kitöltéséhez poharakat kell az asztalra tenni, és töltés közben föléjük tartani az üveget.\n\nHa különböző italok keverednek, a pohár színe ennek megfelelően változik. A rendszer pontosan követi az arányokat, és a vendégek elégedetlenek lesznek, ha nem pontosan azt kapják, amit rendeltek. Az italok ráadásul állottá válnak, ha nem szolgálják fel őket röviddel a töltés után.',
     'Items and restocking': 'Tárgyak és utánpótlás',
     'Items in the game are mainly the different glasses used to serve the guests. The player can also use trays to carry several items at once.\n\nTo order new items, the player interacts with the ordering terminal, checks what is available for purchase and places an order. Shortly after, the delivery arrives at the drop-off point at the back of the storage area.': 'A játékban a tárgyak elsősorban a vendégek kiszolgálásához használt poharak. A játékos tálcát is használhat, hogy egyszerre több tárgyat vigyen.\n\nÚj tárgyakat a rendelőterminálon lehet beszerezni: a játékos megnézi, mi kapható, és leadja a rendelést. Nem sokkal később a szállítmány megérkezik a raktár hátuljában lévő átvételi ponthoz.',
     'A school project experimenting with Unreal’s State Tree system and AI behaviour.': 'Iskolai projekt, amely az Unreal State Tree rendszerével és az MI viselkedésével kísérletezik.',
+    'A turn-based management game that lets a Dutch water authority play out its future policies.': 'Körökre osztott menedzsmentjáték, amelyben egy holland vízügyi hatóság végigjátszhatja jövőbeli döntéseit.',
+    'A turn-based, strategic, management game created for Waterschap Noorderzijlvest in Groningen with the goal to help their board visualize and simulate the outcome of their future decisions and policies they introduce in their management area.': 'Körökre osztott stratégiai menedzsmentjáték a groningeni Waterschap Noorderzijlvest számára. Célja, hogy a vezetőség szemléletesen szimulálhassa, milyen következményekkel járnak a kezelési területükön bevezetett jövőbeli döntéseik és szabályozásaik.',
     'A city street generator built to experiment with procedural asset generation in Unreal.': 'Városiutca-generátor, amely az Unreal procedurális asset-generálásával kísérletezik.',
     'A school project experimenting with procedural asset generation. Users can generate city streets and customise the light colours using existing meshes.': 'Iskolai projekt a procedurális asset-generálás kipróbálására. A felhasználó városi utcákat generálhat, és meglévő mesheket felhasználva állíthatja be a fények színét.',
     Slenderman: 'Slenderman',
-    'Recreated the Slenderman AI based on the original game': 'A Slenderman MI újraalkotása az eredeti játék alapján',
     'The well-known creepypasta runs on a State Tree rather than a behaviour tree. A root Actions state holds four tasks — teleport behind the player, block their path, idle, and a kill move — each falling through to a shared Cooldown state before the tree loops back to the root.\n\nSplitting the behaviour this way keeps each action a small, self-contained task, so the stalking pattern can be re-tuned or extended by adding a state instead of rewiring the graph.\n\nThe actor’s blueprint also carries an aggression value that climbs constantly — over time, whenever a page is collected, and while the player is looking at him. Higher aggression scales up the teleport distances and raises the odds that he blocks the player’s path or uses it to close into kill range, so the tension keeps building across a run. The only way to stall him is to stare at him — but hold that stare too long and it brings up a death screen of its own.': 'A jól ismert creepypasta nem behaviour tree-n, hanem State Tree-n fut. A gyökér Actions állapota négy taszkot fog össze — teleportálás a játékos mögé, útelzárás, várakozás és egy kill move —, és mindegyik egy közös Cooldown állapotba fut bele, mielőtt a fa visszatérne a gyökérhez.\n\nÍgy minden viselkedés külön, önálló taszk marad, tehát a követés mintája új állapot hozzáadásával hangolható vagy bővíthető, nem a gráf újrahuzalozásával.\n\nAz actor blueprintje emellett egy folyamatosan növekvő agresszióértéket is tárol — nő az idővel, minden összegyűjtött lappal, és miközben a játékos őt nézi. A magasabb agresszió megnöveli a teleportálási távolságokat, és nagyobb eséllyel zárja el a játékos útját vagy kerül így ölési távolságba, tehát a feszültség végig épül a játékmenet alatt. Feltartani egyedül úgy lehet, ha a játékos rábámul — de ha ezt túl sokáig teszi, az is halálképernyőhöz vezet.',
     'PCG Blueprint': 'PCG blueprint',
     'A single handler blueprint drives the whole generation. It takes a list of building meshes and scatters them across a bounded area, with the row and column counts, offsets, rotation and scale ranges all exposed as editable parameters.\n\nCustom colours can be supplied as an array, and a variety value decides how far each building drifts from the palette — so a street reads as one coherent district instead of random noise.': 'Az egész generálást egyetlen handler blueprint vezérli. Kap egy listát az épületmeshekből, és szétszórja őket egy határolt területen; a sorok és oszlopok száma, az eltolások, valamint a forgatási és méretezési tartományok mind szerkeszthető paraméterként vannak kivezetve.\n\nEgyedi színek tömbként adhatók meg, egy variációs érték pedig eldönti, mennyire tér el az egyes épületek színe a palettától — így az utca egységes városrésznek látszik, nem véletlenszerű zajnak.',

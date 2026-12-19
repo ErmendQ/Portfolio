@@ -183,6 +183,8 @@ html:not(.js) .stage, html:not(.js) .dock { display: none; }
 .feat { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 18px; align-items: center; padding: 16px; border-radius: 20px; border: 1px solid var(--hair); background: var(--plate); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1); color: inherit; transition: transform .22s var(--ease), border-color .2s ease, background-color .2s ease; }
 .feat .thumb { position: relative; flex: 1 1 190px; max-width: 190px; min-width: 150px; aspect-ratio: 16/10; border-radius: 14px; overflow: hidden; border: 1px solid var(--hair); background: #16271d; }
 .feat .thumb img, .card .cov img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
+/* The inventory panel runs to the right edge of this cover, so the crop comes off the left. */
+.card .cov img[src*="survival-horror-inventory"] { object-position: 100% 50%; }
 .feat .txt { flex: 1 1 230px; min-width: 0; display: flex; flex-direction: column; gap: 9px; }
 .feat .name { font: 700 17px var(--disp); letter-spacing: .05em; color: #eef5f0; }
 .feat .blurb { font-size: 13.5px; line-height: 1.55; color: var(--ink-2); }
@@ -338,9 +340,6 @@ dialog.page::backdrop { background: transparent; }
 .meta > div { background: rgba(10, 15, 14, .6); padding: 12px 14px; min-width: 0; }
 .meta .k { font: 11px var(--mono); letter-spacing: .16em; color: var(--muted); text-transform: uppercase; }
 .meta .v { font: 600 13.5px var(--disp); margin-top: 6px; color: var(--head); }
-.built { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 11px; }
-.built li { display: grid; grid-template-columns: 14px 1fr; gap: 11px; font-size: 14.5px; line-height: 1.6; color: var(--body); }
-.built li::before { content: ''; width: 6px; height: 6px; background: var(--acc); margin-top: 8px; }
 .systems { margin-top: 52px; border-top: 1px solid var(--line); padding-top: 34px; }
 .sys-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 20px; }
 .h2 { font: 700 26px/1.2 var(--disp); letter-spacing: -.01em; margin-top: 11px; color: var(--head); }
@@ -364,6 +363,9 @@ dialog.page::backdrop { background: transparent; }
 .mv .stage-box { position: relative; aspect-ratio: 16/9; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #0a0f0d; touch-action: pan-y; }
 .mv .media { position: absolute; inset: 0; }
 .mv .media > * { width: 100%; height: 100%; object-fit: cover; }
+/* These shots are nearly square; keep their subject in the frame. */
+#page .media img[src*="sys02-tile-info"] { object-position: 50% 0; }
+#page .media img[src*="sys02-pumping-station"], #page .media img[src*="sys02-orbs"] { object-position: 50% 100%; }
 .mv .media video { cursor: pointer; }
 .mv .veil { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: #05080b; opacity: 0; transition: opacity .17s ease; }
 .mv .veil.on { opacity: 1; }

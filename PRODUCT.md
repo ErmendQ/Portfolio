@@ -27,7 +27,7 @@ A gameplay programmer's portfolio that behaves like the thing he makes: the site
 
 ## Capabilities and Constraints
 
-- Case studies per project: YouTube gameplay video, meta (role, team, engine, duration), what I built, and a systems breakdown with media galleries (screenshots and clips), a big-screen viewer and an embedded Blueprint viewer.
+- Case studies per project: YouTube gameplay video, meta (role, team, engine, duration), and a systems breakdown with media galleries (screenshots and clips), a big-screen viewer and an embedded Blueprint viewer.
 - Windows build downloads for some projects (Proton Drive links); itch.io, GitHub, LinkedIn links; CV PDF in EN and HU.
 - A feedback form posts to a Google Apps Script endpoint; there is no other backend.
 - Projects without a cover yet are shown as locked, upload-in-progress slots.
